@@ -188,7 +188,8 @@
     .callout-title { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
     .callout-big { font-size: 1.5rem; font-weight: 800; margin: 0.15rem 0; }
     .callout-sub { font-size: 0.86rem; color: #d1d5db; }
-    .badge { display: inline-block; padding: 0.22rem 0.65rem; border-radius: 999px; font-size: 0.74rem; font-weight: 700; text-transform: uppercase; }
+    section { scroll-margin-top: 80px; }
+    .badge { white-space: nowrap; display: inline-block; padding: 0.22rem 0.65rem; border-radius: 999px; font-size: 0.74rem; font-weight: 700; text-transform: uppercase; }
     .badge-green { background: rgba(34,197,94,0.16); color: var(--green); border: 1px solid var(--green); }
     .badge-yellow { background: rgba(234,179,8,0.16); color: var(--yellow); border: 1px solid var(--yellow); }
     .badge-red { background: rgba(239,68,68,0.16); color: var(--red); border: 1px solid var(--red); }
@@ -217,6 +218,45 @@
     .cred-box li { margin-bottom: 0.6rem; }
 
     footer { text-align: center; color: var(--muted); font-size: 0.78rem; padding: 2rem 1.25rem 3rem; border-top: 1px solid var(--border); max-width: 1120px; margin: 0 auto; }
+    footer p { max-width: 860px; margin: 0 auto 0.75rem; }
+
+    /* Thesis + source-status tags (mirror the rulebook's Verified / Secondary / Open tags) */
+    .thesis { color: var(--accent); font-weight: 800; font-size: 1.05rem; letter-spacing: 0.02em; text-transform: uppercase; margin: 0 0 0.6rem; }
+    .src { display: inline-block; font-size: 0.66rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; padding: 0.08rem 0.45rem; border-radius: 4px; margin-left: 0.3rem; vertical-align: middle; white-space: nowrap; }
+    .src-ok { background: rgba(34,197,94,0.14); color: var(--green); border: 1px solid rgba(34,197,94,0.5); }
+    .src-sec { background: rgba(234,179,8,0.14); color: var(--yellow); border: 1px solid rgba(234,179,8,0.5); }
+    .src-open { background: rgba(156,163,175,0.14); color: var(--muted); border: 1px solid rgba(156,163,175,0.5); }
+    .src-legend { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; font-size: 0.8rem; color: var(--muted); margin: 0 0 1.5rem; }
+    .src-legend .src { margin-left: 0; margin-right: 0.3rem; }
+    .rule-id { display: block; font-size: 0.72rem; color: var(--muted); margin-top: 0.25rem; }
+    .note-small { font-size: 0.8rem; color: var(--muted); margin: 0.75rem 0 0; }
+
+    /* Pricing inside the flagship card */
+    .price-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin: 0 0 1.1rem; }
+    .price-box { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 10px; padding: 0.8rem; }
+    .price-box.pilot { border-color: var(--accent); }
+    .price-box span { display: block; font-size: 0.74rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; }
+    .price-box strong { font-size: 1.35rem; color: var(--text); }
+
+    /* Sign-off blocks (Tab 3) */
+    .sign-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.85rem; margin-top: 1.25rem; }
+    .sign-box { background: var(--surface-alt); border: 1px dashed var(--border); border-radius: 10px; padding: 0.95rem; font-size: 0.84rem; }
+    .sign-box h5 { margin: 0 0 0.15rem; font-size: 0.92rem; color: var(--text); }
+    .sign-box .sign-scope { color: var(--muted); font-size: 0.78rem; margin-bottom: 0.6rem; }
+    .sign-line { border-bottom: 1px solid #374151; height: 1.6rem; margin-bottom: 0.15rem; }
+    .sign-label { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; margin-bottom: 0.4rem; }
+
+    @media (max-width: 760px) {
+      .nav-links { width: 100%; overflow-x: auto; gap: 1rem; padding-bottom: 0.25rem; white-space: nowrap; }
+      .hero { padding: 3rem 0 2.5rem; }
+      .hero p { font-size: 1rem; }
+      .sec-head h2 { font-size: 1.55rem; }
+      section { padding: 3rem 0; }
+      .arch-grid, .jur-grid, .cards-3, .pillars-grid, .stat-strip { grid-template-columns: 1fr; }
+      .price-row { grid-template-columns: 1fr 1fr; }
+      .tab-btn { width: 100%; text-align: left; }
+      .btn-row .btn-primary, .btn-row .btn-secondary { width: 100%; text-align: center; }
+    }
   </style>
 </head>
 <body>
@@ -229,7 +269,7 @@
         <a href="#architecture">Before vs. After</a>
         <a href="#jurisdictions">U.S. &amp; EU / Sweden</a>
         <a href="#templates">Client Templates</a>
-        <a href="#services">Services</a>
+        <a href="#services">Services &amp; Pricing</a>
         <a href="#self-check">2-Min Self-Check</a>
         <a href="#about">About</a>
       </div>
@@ -240,26 +280,27 @@
 
     <!-- HERO -->
     <header class="hero">
-      <div class="pill">U.S. &amp; EU / Nordic Operational Governance &bull; Zero-IT Integration Required</div>
-      <h1>Stop Automating Broken HR Workflows. Build <span>Human-Gated AI</span> That Passes CFO, Union &amp; Legal Review.</h1>
-      <p>Most companies buy AI tools first and discover too late that unwritten policies, messy ATS-to-HRIS handoffs, U.S. Form I-9 rules, and European GDPR/AI Act guardrails turn automation into a compliance liability. I fix the operational foundation first—reclaiming 25–40+ hours a month in 5 days without touching your live IT infrastructure.</p>
+      <div class="pill">San Diego, CA &bull; U.S. &amp; EU / Nordic Coverage &bull; Zero IT API Integration</div>
+      <p class="thesis">Governance Is the Speed Layer</p>
+      <h1>Stop Automating Broken, Unwritten HR Workflows. Build <span>Human-Gated AI</span> That Passes CFO, Union &amp; Legal Review.</h1>
+      <p>Most companies buy AI tools first and discover too late that unwritten policies, messy ATS-to-HRIS handoffs, U.S. Form I-9 rules, and European GDPR / AI Act guardrails turn automation into a compliance liability. I fix the operational foundation first: reclaim 25–40+ hours a month, close U.S. and European compliance blind spots, and deploy human-gated AI workflows in 5 business days with zero IT API integration.</p>
       <div class="hero-actions">
         <a href="#self-check" class="btn-primary">Run the U.S. / EU Self-Check</a>
-        <a href="#templates" class="btn-secondary">Inspect the Client Templates</a>
+        <a href="#templates" class="btn-secondary">Inspect the Sample Client Templates</a>
       </div>
 
       <div class="stat-strip">
         <div class="stat-card">
           <strong>$288 – $2,861</strong>
-          <span>U.S. federal penalty per flawed Form I-9—with zero 10-day grace period for missing dates or fields under March 2026 ICE rules.</span>
+          <span>U.S. federal paperwork penalty per flawed Form I-9 (28 CFR 85.5). Section 2 is due within 3 business days of the first day of work.</span>
         </div>
         <div class="stat-card">
-          <strong>EU AI Act Live</strong>
-          <span>Workplace emotion inference is banned, HR AI transparency is live (Aug 2026), and Swedish MBL requires union notice before rollout.</span>
+          <strong>Dec 2, 2027</strong>
+          <span>Expected EU AI Act deadline for high-risk HR AI (Annex III), as reported by law firms after the 2026 Digital Omnibus. In Sweden, MBL &sect; 11 requires union negotiation before major changes.</span>
         </div>
         <div class="stat-card">
-          <strong>5 Days / 0 IT</strong>
-          <span>From anonymized CSV exports to human-gated SOPs and a 0-FAIL security scorecard—no API integration required.</span>
+          <strong>25–40+ hrs / mo</strong>
+          <span>Recoverable HR capacity, mapped in 5 business days from anonymized CSV exports to human-gated SOPs and a 0-FAIL security scorecard. No API access needed.</span>
         </div>
       </div>
     </header>
@@ -269,7 +310,7 @@
       <div class="sec-head">
         <div class="sec-kicker">Visual System Architecture</div>
         <h2>How Your People Operations Transform in 5 Days</h2>
-        <p>See the exact difference between plugging an unvetted AI bot into messy HR handoffs versus running a deterministic, human-gated diagnostic.</p>
+        <p>The difference between plugging an unvetted AI bot into messy HR handoffs and running a deterministic, human-gated diagnostic first.</p>
       </div>
 
       <div class="arch-grid">
@@ -279,18 +320,18 @@
             <span class="badge badge-red">High Audit Risk</span>
           </div>
           <div class="flow-node">
-            <strong>1. Fragmented Intake (ATS, Slack DMs, Spreadsheets)</strong>
-            <span>Signed offers re-typed manually into HRIS; spot bonuses and exceptions decided in DMs with zero written caps.</span>
+            <strong>1. Slack DM Approvals &amp; Unwritten Rules</strong>
+            <span>Spot bonuses and policy exceptions approved in direct messages, with no written caps and no audit trail.</span>
           </div>
           <div class="flow-arrow">&darr;</div>
           <div class="flow-node">
-            <strong>2. Unchecked Statutory &amp; Jurisdictional Slippage</strong>
-            <span>Late U.S. Form I-9 Section 2 verifications or missed Swedish Collective Agreement (Kollektivavtal) &amp; MBL rules.</span>
+            <strong>2. 4-Day ATS-to-HRIS Lag</strong>
+            <span>Signed offers re-typed by hand into the HRIS days after the start date, so Form I-9 Section 2 deadlines and Swedish <em>kollektivavtal</em> checks slip.</span>
           </div>
           <div class="flow-arrow">&darr;</div>
           <div class="flow-node">
-            <strong>3. Raw PII Exposed to Unvetted AI Prompts</strong>
-            <span>Employee names, salaries, and national IDs pasted into generic chat tools with no approval audit trail.</span>
+            <strong>3. Raw PII Pasted Into Prompts</strong>
+            <span>Employee names, salaries, SSNs and <em>personnummer</em> pasted into generic chat tools with no approval or data-minimization control.</span>
           </div>
         </div>
 
@@ -300,23 +341,23 @@
             <span class="badge badge-green">0-FAIL Verified</span>
           </div>
           <div class="flow-node">
-            <strong>1. Local PII Scrubber &amp; Deterministic Audit</strong>
-            <span>Offline Python sanitizer strips names/IDs (`EMP-001`) and quantifies exact lag &amp; statutory deadlines.</span>
+            <strong>1. Local Python PII Scrubber</strong>
+            <span>An offline script on your side replaces names and IDs with tokens like <code>EMP-001</code> before any file is shared, then measures lag and statutory deadlines.</span>
           </div>
           <div class="flow-arrow">&darr;</div>
           <div class="flow-node">
-            <strong>2. Leadership &amp; Jurisdictional Policy Lock</strong>
-            <span>Missing bonus caps, backup verifiers, and U.S. state / Swedish CBA exceptions resolved before building.</span>
+            <strong>2. Leadership Policy Lock</strong>
+            <span>Missing bonus caps, backup I-9 verifiers, U.S. work-state rules and Swedish CBA exceptions are answered and signed by leadership before anything is built.</span>
           </div>
           <div class="flow-arrow">&darr;</div>
           <div class="gate-split">
             <div class="gate-box green">
-              <strong style="color: var(--green);">Green Tier (17/20)</strong><br />
-              Approved-wording FAQ &amp; drafted onboarding packets with 1-click HR sign-off.
+              <strong style="color: var(--green);">Green Tier</strong><br />
+              Approved-wording FAQs and drafted onboarding packets go live with 1-click HR approval.
             </div>
             <div class="gate-box red">
-              <strong style="color: var(--red);">Red Tier (Blocked)</strong><br />
-              Spot bonuses, hiring scoring &amp; terminations gated behind VP, CFO &amp; Legal sign-off.
+              <strong style="color: var(--red);">Red Tier (Gated)</strong><br />
+              Spot bonuses, candidate scoring and terminations stay human-only behind VP, CFO, Legal &amp; Union sign-off.
             </div>
           </div>
         </div>
@@ -328,25 +369,38 @@
       <div class="sec-head">
         <div class="sec-kicker">Cross-Border Operational Depth</div>
         <h2>Built for U.S. Multi-State &amp; European (Sweden / EU) Operations</h2>
-        <p>Whether you are scaling across U.S. states or expanding into Sweden and the EU, your HR workflows and AI guardrails must match the local legal architecture.</p>
+        <p>Whether you are scaling across U.S. states or expanding into Sweden and the EU, HR workflows and AI guardrails must match the local legal architecture. Every rule below comes from my <code>US-2026</code> and <code>SE-2026</code> rulebooks and shows how firmly it is sourced.</p>
+      </div>
+
+      <div class="src-legend">
+        <span><span class="src src-ok">Official source</span>Read on a government or EU site</span>
+        <span><span class="src src-sec">Law-firm reports</span>Reported by law firms; likely, not settled</span>
+        <span><span class="src src-open">To confirm</span>Confirmed with counsel per engagement</span>
       </div>
 
       <div class="jur-grid" style="margin-bottom: 2.25rem;">
         <div class="jur-card">
           <h3>United States (Federal + State Overrides) <span class="badge badge-yellow">US-2026</span></h3>
           <ul>
-            <li><strong>At-Will + State Floor Overrides:</strong> Remote employee work state dictates daily overtime, meal/rest breaks, paid sick leave, and same-day final pay (e.g., California).</li>
-            <li><strong>Form I-9 &amp; E-Verify Enforcement:</strong> Strict 3-business-day Section 2 verification; March 2026 ICE rules reclassify missing dates/DOBs as immediate substantive fines ($288–$2,861/form).</li>
-            <li><strong>U.S. AI &amp; Privacy Guardrails:</strong> CCPA/CPRA employee data rights + EEOC scrutiny on automated hiring and promotion tools.</li>
+            <li><strong>At-Will Default + Work-State Overrides:</strong> The remote employee's physical work state, not company HQ, sets daily overtime, meal and rest breaks, and final-pay timing.</li>
+            <li><strong>California Final Pay:</strong> Discharge (involuntary termination): all wages due the same day. Resignation without 72+ hours' notice: due within 72 hours. Resignation with 72+ hours' notice: due on the last day. <span class="src src-ok">Official source</span></li>
+            <li><strong>California Daily Overtime &amp; Meals:</strong> 1.5&times; over 8 hours a day or 40 a week; 2&times; over 12 hours a day; a 30-minute meal period before more than 5 hours of work. <span class="src src-ok">Official source</span> Rest-break rules come from the client's IWC Wage Order. <span class="src src-open">To confirm</span></li>
+            <li><strong>Form I-9 Enforcement:</strong> Section 2 within 3 business days of the first day of work; paperwork penalties of $288–$2,861 per form under the DOJ inflation-adjusted schedule (28 CFR 85.5), applied in ICE audits. <span class="src src-ok">Official source</span> Operating standard: zero tolerance for missing dates or signatures. Law firms report a March 2026 ICE fact sheet treating more missing-field errors as substantive with no correction window; ice.gov does not show it yet. <span class="src src-sec">Law-firm reports</span></li>
+            <li><strong>AI &amp; Anti-Discrimination:</strong> Title VII, the ADA and the ADEA, including disparate-impact risk, apply to AI-assisted hiring, promotion and termination. I don't rely on the EEOC AI technical guidance, which was withdrawn in January 2025. <span class="src src-sec">Law-firm reports</span></li>
+            <li><strong>State Privacy (CCPA/CPRA):</strong> California's automated decisionmaking (ADMT) regulations took effect January 1, 2026, with ADMT requirements for significant decisions applying from January 1, 2027. <span class="src src-ok">Official source</span></li>
           </ul>
         </div>
 
         <div class="jur-card">
-          <h3>Europe / Sweden (EU Directives + CBA Model) <span class="badge badge-green">SE / EU-2026</span></h3>
+          <h3>Europe / Sweden (EU Law + CBA Model) <span class="badge badge-green">SE-2026</span></h3>
           <ul>
-            <li><strong>Employment Protection (*LAS*) &amp; Union Notice (*MBL*):</strong> Objective grounds required for termination; advance union consultation required before major reorganizations or workplace monitoring tools.</li>
-            <li><strong>Working Time, Vacation &amp; CBA Exceptions:</strong> *Arbetstidslagen* (40-hr week, 11-hr daily rest, 200-hr annual overtime cap) and *Semesterlagen* (25 paid days + 0.43% *semestertillägg*), modified by applicable *Kollektivavtal*.</li>
-            <li><strong>GDPR &amp; EU AI Act Compliance:</strong> Strict cross-border data rules, AI literacy (Art. 4), candidate transparency notices (Art. 50), and high-risk human oversight for HR tools.</li>
+            <li><strong>Termination (<em>LAS</em>):</strong> No at-will employment. Termination needs objective grounds (<em>sakliga skäl</em>): shortage of work or reasons relating to the employee personally. Notice runs 1–6 months by tenure. <span class="src src-ok">Official source</span></li>
+            <li><strong>Union Negotiation (<em>MBL</em> &sect; 11):</strong> An employer bound by a collective agreement has a primary duty to negotiate (<em>primär förhandlingsskyldighet</em>) with the union, on its own initiative, before deciding on any more important change such as a major reorganization. This is negotiation, not informal consultation. <span class="src src-ok">Official source</span> MBL does not name monitoring or AI tools, so I treat them as triggering &sect; 11 by default and counsel confirms. <span class="src src-open">To confirm</span></li>
+            <li><strong>Working Time (<em>Arbetstidslagen</em>):</strong> 40-hour ordinary week; 11 hours continuous daily rest; 36 hours continuous weekly rest; 200-hour annual cap on general overtime, which can be extended by up to 150 hours of extra overtime for special reasons. <span class="src src-ok">Official source</span></li>
+            <li><strong>Vacation (<em>Semesterlagen</em>):</strong> 25 paid vacation days; holiday year April 1–March 31, earned in the year before. Under the same-salary method (<em>sammalöneregeln</em>) for monthly-paid staff, the holiday supplement (<em>semestertillägg</em>) is 0.43% of monthly salary per day; the percentage method pays 12% instead. A <em>kollektivavtal</em> can change both. <span class="src src-ok">Official source</span></li>
+            <li><strong>Sick Pay (<em>Sjuklönelagen</em>):</strong> Sick pay is 80% of lost pay, less a waiting-period deduction (<em>karensavdrag</em>) of 20% of an average week's sick pay. This comes from the Sick Pay Act, not <em>Semesterlagen</em>. <span class="src src-ok">Official source</span></li>
+            <li><strong>EU AI Act:</strong> The Digital Omnibus (Regulation (EU) 2026/1744) entered into force July 27, 2026. <span class="src src-ok">Official source</span> Annex III high-risk HR systems (recruitment, promotion and termination scoring) are expected to face obligations from December 2, 2027, moved from August 2, 2026. <span class="src src-sec">Law-firm reports</span> Workplace emotion recognition is prohibited (Art. 5(1)(f)) and deployers must inform workers and their representatives (Art. 26(7)). <span class="src src-open">To confirm</span></li>
+            <li><strong>GDPR:</strong> Strict data minimization, plus a confirmed transfer tool for every non-EU vendor (for U.S. vendors, the EU–U.S. Data Privacy Framework, Decision (EU) 2023/1795, or another tool your DPO confirms). <span class="src src-ok">Official source</span></li>
           </ul>
         </div>
       </div>
@@ -357,8 +411,8 @@
           <p>Eliminate 4-day ATS-to-HRIS re-entry lags, late Day-1 laptops, and recruiting agency invoice overbillings.</p>
         </div>
         <div class="pillar-box">
-          <h4>2. Statutory Compliance (I-9 / LAS / GDPR)</h4>
-          <p>Deterministic deadline alerts and PII scrubbing pipelines built around U.S. and European statutory rules.</p>
+          <h4>2. Statutory Compliance (Form I-9 / <em>LAS</em> / <em>MBL</em> / GDPR)</h4>
+          <p>Deterministic deadline alerts, union-negotiation gates and PII scrubbing built around U.S. and European statutory rules.</p>
         </div>
         <div class="pillar-box">
           <h4>3. Compensation &amp; Payroll Controls</h4>
@@ -366,15 +420,15 @@
         </div>
         <div class="pillar-box">
           <h4>4. Employee Support &amp; HR Service Delivery</h4>
-          <p>Deflect repetitive pay-stub, benefits, and holiday-accrual questions using static, Payroll-approved knowledge bases.</p>
+          <p>Deflect repetitive pay-stub, benefits and vacation-accrual questions using static, Payroll-approved knowledge bases.</p>
         </div>
         <div class="pillar-box">
           <h4>5. HRBP, Org Design &amp; Talent Management</h4>
-          <p>Align role design, manager enablement, and performance workflows with human-in-the-loop AI governance.</p>
+          <p>Align role design, manager enablement and performance workflows with human-in-the-loop AI governance.</p>
         </div>
         <div class="pillar-box">
           <h4>6. Offboarding &amp; Access Revocation</h4>
-          <p>Synchronize HR, Payroll final-pay cutoffs, and IT access revocation across remote and international teams.</p>
+          <p>Synchronize HR, Payroll final-pay cutoffs (same day on a California discharge) and IT access revocation across remote and international teams.</p>
         </div>
       </div>
     </section>
@@ -383,24 +437,24 @@
     <section id="templates">
       <div class="sec-head">
         <div class="sec-kicker">Inside the 5-Day Sprint</div>
-        <h2>Inspect the Actual Client Templates</h2>
-        <p>Click through the three core templates used from Day 1 intake through Day 5 executive readout.</p>
+        <h2>Inspect the Sample Client Templates</h2>
+        <p>Click through the three core templates used from Day 1 intake through the Day 5 executive readout. All sample data is synthetic.</p>
       </div>
 
-      <div class="tab-bar">
-        <button class="tab-btn active" onclick="switchTab('tab1', this)">1. Day 1 Anonymized CSV Intake Template</button>
-        <button class="tab-btn" onclick="switchTab('tab2', this)">2. Day 3 Jurisdictional Policy Rulebook (U.S. &amp; Sweden)</button>
-        <button class="tab-btn" onclick="switchTab('tab3', this)">3. Day 5 Human-Gated SOP &amp; Security Matrix</button>
+      <div class="tab-bar" role="tablist">
+        <button type="button" class="tab-btn active" role="tab" aria-selected="true" onclick="switchTab('tab1', this)">1. Day 1 Anonymized CSV Intake Template</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" onclick="switchTab('tab2', this)">2. Day 3 Jurisdictional Exception &amp; AI Rulebook</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" onclick="switchTab('tab3', this)">3. Day 5 Human-Gated SOP Sign-Off &amp; Security Matrix</button>
       </div>
 
       <!-- TAB 1: INTAKE TEMPLATE -->
-      <div id="tab1" class="tab-pane active">
+      <div id="tab1" class="tab-pane active" role="tabpanel">
         <div class="pane-header">
-          <span><strong>Template 01:</strong> Day 1 Zero-IT Intake Packet (`intake-packet.md`)</span>
+          <span><strong>Template 01:</strong> Day 1 Zero-IT Intake Packet (<code>intake-packet.md</code>)</span>
           <span><strong>Prep Time:</strong> ~15 Minutes &bull; <strong>PII Exposure:</strong> Zero</span>
         </div>
         <div class="pane-body">
-          <p style="margin-top: 0; color: var(--muted); font-size: 0.92rem;">Your HR Coordinator exports standard 90-day CSVs—removing names, emails, SSNs/personnummer, and salaries before upload:</p>
+          <p style="margin-top: 0; color: var(--muted); font-size: 0.92rem;">Your HR Coordinator exports standard 90-day CSVs and runs the local scrubber, which removes names, emails, SSNs / <em>personnummer</em> and salaries and replaces each person with a token such as <code>EMP-001</code> before anything is shared:</p>
           <table>
             <thead>
               <tr>
@@ -420,7 +474,7 @@
                 <td>2026-09-01</td>
                 <td>2026-09-14</td>
                 <td>2026-09-18</td>
-                <td>I-9 Sec 2: 2026-09-18</td>
+                <td>I-9 Sec 2: 2026-09-18 (due 09-17)</td>
                 <td><span class="badge badge-red">4-Day Lag + Late I-9</span></td>
               </tr>
               <tr>
@@ -429,7 +483,7 @@
                 <td>2026-09-04</td>
                 <td>2026-09-21</td>
                 <td>2026-09-26</td>
-                <td>CBA / LAS Check: Pending</td>
+                <td><em>Kollektivavtal</em> / <em>LAS</em> check: Pending</td>
                 <td><span class="badge badge-yellow">5-Day Lag + CBA Check</span></td>
               </tr>
               <tr>
@@ -438,21 +492,22 @@
                 <td>2026-09-08</td>
                 <td>2026-09-21</td>
                 <td>2026-09-23</td>
-                <td>I-9 Sec 2: 2026-09-22</td>
-                <td><span class="badge badge-green">Compliant (Day 1)</span></td>
+                <td>I-9 Sec 2: 2026-09-22 (due 09-24)</td>
+                <td><span class="badge badge-green">On Time</span></td>
               </tr>
             </tbody>
           </table>
         </div>
       </div>
 
-      <!-- TAB 2: JURISDICTIONAL POLICY RULEBOOK -->
-      <div id="tab2" class="tab-pane">
+      <!-- TAB 2: JURISDICTIONAL EXCEPTION & AI RULEBOOK -->
+      <div id="tab2" class="tab-pane" role="tabpanel">
         <div class="pane-header">
-          <span><strong>Template 02:</strong> Jurisdictional Exception &amp; AI Rulebook (`US-2026` / `SE-2026`)</span>
-          <span><strong>Review Gate:</strong> Local Counsel &amp; HR Lead</span>
+          <span><strong>Template 02:</strong> Jurisdictional Exception &amp; AI Rulebook (<code>US-2026</code> vs. <code>SE-2026</code>)</span>
+          <span><strong>Review Gate:</strong> Employment Counsel &amp; HR Lead</span>
         </div>
         <div class="pane-body">
+          <p style="margin-top: 0; color: var(--muted); font-size: 0.92rem;">Each SOP cites the rule ID it relies on. Rules not yet confirmed on an official source are flagged as blanks for counsel, never stated as fact.</p>
           <table>
             <thead>
               <tr>
@@ -465,35 +520,59 @@
             <tbody>
               <tr>
                 <td><strong>Vacation &amp; Holiday Pay</strong></td>
-                <td>Company policy + state sick-leave accrual rules</td>
-                <td>25 paid days (Apr–Mar year) + 0.43% <em>semestertillägg</em> (unless CBA alters)</td>
-                <td>Bot checks <code>jurisdiction</code> &amp; <code>has_cba</code> before answering; escalates CBA exceptions.</td>
+                <td>Company policy + work-state rules; in California, accrued vacation is paid with final wages<span class="rule-id">US-CA-PAY-01</span></td>
+                <td>25 days (April–March year); 0.43% <em>semestertillägg</em> per day under the same-salary method, or 12% under the percentage method; <em>kollektivavtal</em> can change both<span class="rule-id">SE-SEM-01 to 04 &bull; SE-KA-03</span></td>
+                <td>Bot checks <code>jurisdiction</code> and <code>has_cba</code> before answering; CBA exceptions go to a human.</td>
               </tr>
               <tr>
-                <td><strong>Overtime &amp; Rest Caps</strong></td>
-                <td>FLSA &gt;40 hrs/wk (1.5x); CA daily overtime &gt;8 hrs</td>
-                <td>40 hrs/wk + 11-hr daily rest + 200 hrs/yr overtime cap (<em>Arbetstidslagen</em>)</td>
-                <td>Deterministic alert at 80% threshold; human manager &amp; HR review required.</td>
+                <td><strong>Sick Pay</strong></td>
+                <td>State and local paid-sick-leave rules, mapped per work state with counsel</td>
+                <td>80% sick pay less a <em>karensavdrag</em> of 20% of an average week's sick pay (<em>Sjuklönelagen</em> &sect; 6)<span class="rule-id">SE-SJL-01 / 02</span></td>
+                <td>Payroll computes every amount; the bot only explains the approved rule.</td>
+              </tr>
+              <tr>
+                <td><strong>Overtime &amp; Rest</strong></td>
+                <td>California: 1.5&times; over 8 h/day or 40 h/week; 2&times; over 12 h/day; meal period before more than 5 hours (federal FLSA baseline confirmed per engagement)<span class="rule-id">US-CA-OT-01 / 02 &bull; US-CA-MEAL-01</span></td>
+                <td>40 h ordinary week; 11 h daily rest; 36 h weekly rest; 200 h/yr general overtime, plus up to 150 h extra overtime for special reasons (<em>Arbetstidslagen</em>)<span class="rule-id">SE-ATL-01 to 05</span></td>
+                <td>Deterministic alert at 80% of a cap; manager and HR review required.</td>
+              </tr>
+              <tr>
+                <td><strong>Form I-9 / Right to Work</strong></td>
+                <td>Section 2 within 3 business days; $288–$2,861 per form (28 CFR 85.5); every blank date or signature gets a second-person review<span class="rule-id">US-I9-01 / 04 / 06</span></td>
+                <td>Right-to-work and work-permit checks mapped per engagement</td>
+                <td>Script computes the due date; a named human completes and reviews Section 2.</td>
               </tr>
               <tr>
                 <td><strong>Termination &amp; Restructuring</strong></td>
-                <td>At-will default; documented non-discriminatory cause + state final pay</td>
-                <td>Objective grounds (<em>LAS</em>) + mandatory union negotiation (<em>MBL</em> § 11)</td>
-                <td><strong>Red Tier (Blocked):</strong> Zero autonomous scoring or termination recommendations.</td>
+                <td>At-will default; documented non-discriminatory reason; California: same-day pay on discharge, 72 hours on resignation without notice<span class="rule-id">US-CA-PAY-01 / 02</span></td>
+                <td>Objective grounds (<em>LAS</em> &sect; 7) + primary duty to negotiate with the union before deciding (<em>MBL</em> &sect; 11)<span class="rule-id">SE-LAS-01 &bull; SE-MBL-01</span></td>
+                <td><strong>Red Tier:</strong> no autonomous scoring or termination recommendations.</td>
+              </tr>
+              <tr>
+                <td><strong>AI in Employment Decisions</strong></td>
+                <td>Title VII, ADA, ADEA disparate-impact exposure; CCPA ADMT rules for significant decisions from Jan 1, 2027<span class="rule-id">US-AI-01 / 03</span></td>
+                <td>Annex III high-risk obligations expected from Dec 2, 2027 (law-firm reports); emotion-recognition ban; worker information duty; MBL &sect; 11 by default<span class="rule-id">SE-AIA-01 to 05 &bull; SE-MBL-04</span></td>
+                <td><strong>Red Tier:</strong> named human decision-maker, adverse-impact monitoring, no emotion recognition.</td>
+              </tr>
+              <tr>
+                <td><strong>Data Privacy</strong></td>
+                <td>CCPA/CPRA employee data rights</td>
+                <td>GDPR data minimization; transfer tool confirmed per vendor (e.g. EU–U.S. DPF, 2023/1795)<span class="rule-id">SE-GDPR-01 to 04</span></td>
+                <td>Only scrubbed <code>EMP-###</code> data enters any AI workflow.</td>
               </tr>
             </tbody>
           </table>
         </div>
       </div>
 
-      <!-- TAB 3: HUMAN-GATED SOP & SECURITY MATRIX -->
-      <div id="tab3" class="tab-pane">
+      <!-- TAB 3: HUMAN-GATED SOP SIGN-OFF & SECURITY MATRIX -->
+      <div id="tab3" class="tab-pane" role="tabpanel">
         <div class="pane-header">
-          <span><strong>Template 03:</strong> Staged SOP Sign-Off &amp; Security Sentinel (`04-security-audit.md`)</span>
+          <span><strong>Template 03:</strong> Human-Gated SOP Sign-Off &amp; <code>0-FAIL</code> Security Matrix (<code>04-security-audit.md</code>)</span>
           <span><strong>Readiness Gate:</strong> 13 PASS | 0 FAIL</span>
         </div>
         <div class="pane-body">
-          <p style="margin-top: 0; color: var(--muted); font-size: 0.92rem;">Every generated SOP ships in <strong>Pending Approval</strong> state with mandatory executive sign-off gates before any workflow goes live:</p>
+          <p style="margin-top: 0; color: var(--muted); font-size: 0.92rem;">Every generated SOP ships in <strong>Pending Approval</strong> state. Nothing goes live until each required owner has signed:</p>
           <table>
             <thead>
               <tr>
@@ -507,29 +586,62 @@
               <tr>
                 <td><strong>PII Redaction &amp; GDPR Data Minimization</strong></td>
                 <td>HR Ops &amp; DPO / Security Lead</td>
-                <td>Zero names, emails, SSNs, or personnummer in workspace</td>
+                <td>Zero names, emails, SSNs or <em>personnummer</em> in the workspace</td>
                 <td><span class="badge badge-green">PASS</span></td>
               </tr>
               <tr>
                 <td><strong>Spot-Bonus &amp; Comp Thresholds</strong></td>
                 <td>Chief Financial Officer</td>
-                <td>Slack DMs blocked; VP/CFO sign-off matrix enforced</td>
+                <td>Slack DM approvals retired; VP/CFO sign-off matrix enforced</td>
                 <td><span class="badge badge-yellow">Awaiting CFO Sign-Off</span></td>
               </tr>
               <tr>
-                <td><strong>Local Counsel &amp; Union (*MBL*) Review</strong></td>
+                <td><strong>Union (<em>MBL</em> &sect; 11) Negotiation</strong></td>
+                <td>People Ops Lead &amp; Union Representative</td>
+                <td>Negotiation concluded and dated before any AI or monitoring rollout</td>
+                <td><span class="badge badge-yellow">Awaiting Union Sign-Off</span></td>
+              </tr>
+              <tr>
+                <td><strong>Employment Counsel Review</strong></td>
                 <td>Employment Counsel</td>
-                <td>Form I-9 memos &amp; Swedish CBA/union notice verified</td>
+                <td>Form I-9 SOP, California final-pay split and open rulebook items confirmed</td>
                 <td><span class="badge badge-yellow">Awaiting Legal Review</span></td>
               </tr>
               <tr>
                 <td><strong>Read-Only Payroll &amp; Leave FAQ Base</strong></td>
                 <td>Payroll &amp; Benefits Lead</td>
-                <td>Bot restricted strictly to signed static markdown</td>
+                <td>Bot restricted to signed, static markdown</td>
                 <td><span class="badge badge-green">Ready for Phase 1</span></td>
               </tr>
             </tbody>
           </table>
+
+          <div class="sign-grid">
+            <div class="sign-box">
+              <h5>People Ops Lead</h5>
+              <div class="sign-scope">Process owner; confirms SOP matches practice</div>
+              <div class="sign-line"></div><div class="sign-label">Name &amp; Signature</div>
+              <div class="sign-line"></div><div class="sign-label">Date</div>
+            </div>
+            <div class="sign-box">
+              <h5>Chief Financial Officer</h5>
+              <div class="sign-scope">Comp thresholds, payroll and holiday-pay amounts</div>
+              <div class="sign-line"></div><div class="sign-label">Name &amp; Signature</div>
+              <div class="sign-line"></div><div class="sign-label">Date</div>
+            </div>
+            <div class="sign-box">
+              <h5>Union (<em>MBL</em> &sect; 11)</h5>
+              <div class="sign-scope">Where a collective agreement applies</div>
+              <div class="sign-line"></div><div class="sign-label">Name &amp; Signature</div>
+              <div class="sign-line"></div><div class="sign-label">Date Negotiation Concluded</div>
+            </div>
+            <div class="sign-box">
+              <h5>Employment Counsel</h5>
+              <div class="sign-scope">U.S. and/or Swedish counsel, per jurisdiction</div>
+              <div class="sign-line"></div><div class="sign-label">Name &amp; Signature</div>
+              <div class="sign-line"></div><div class="sign-label">Date</div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -547,16 +659,21 @@
           <div>
             <span class="tag">Flagship Entry Sprint</span>
             <h3>5-Day Remote HR Workflow &amp; AI Readiness Diagnostic</h3>
-            <p>A fixed-scope operational audit across 6 core HR pillars—giving leadership clarity on what to fix, what to automate, and what to block.</p>
+            <p>A fixed-scope, fully remote audit across the 6 core HR pillars, giving leadership clarity on what to fix, what to automate and what to block.</p>
+            <div class="price-row">
+              <div class="price-box pilot"><span>Founder Pilot</span><strong>$1,500</strong><span>fixed fee</span></div>
+              <div class="price-box"><span>Standard</span><strong>$3,500</strong><span>fixed fee</span></div>
+            </div>
             <ul>
-              <li><strong>6-Pillar Bottleneck Ranking:</strong> Exact monthly hours and cost recoverable across Onboarding, Support, Compliance, Comp, Offboarding &amp; Spend.</li>
-              <li><strong>20-Point AI Readiness Scorecard:</strong> Objective Green / Yellow / Red risk ratings for every proposed AI use case.</li>
-              <li><strong>Jurisdictional Gap Matrix:</strong> Surfaces U.S. state and EU/Sweden policy blind spots without guessing company rules.</li>
-              <li><strong>Human-Gated SOPs + 0-FAIL Security Audit:</strong> Ready for CFO, Union, and Counsel sign-off.</li>
+              <li><strong>6-Pillar Bottleneck Ranking:</strong> Monthly hours and cost recoverable across Talent Acquisition, Compliance, Comp &amp; Payroll, Employee Support, HRBP &amp; Org Design, and Offboarding.</li>
+              <li><strong>20-Point AI Readiness Scorecard:</strong> Green / Yellow / Red risk ratings for every proposed AI use case.</li>
+              <li><strong>Jurisdictional Gap Matrix:</strong> Surfaces U.S. state and EU / Sweden policy blind spots without guessing company rules.</li>
+              <li><strong>Human-Gated SOPs + 0-FAIL Security Audit:</strong> Ready for CFO, Union and Counsel sign-off.</li>
+              <li><strong>Data Protection Built In:</strong> Mutual NDA, PII scrubbed locally on your side, and permanent data purge within 14 days.</li>
             </ul>
           </div>
           <div class="offer-meta">
-            <strong>Delivery:</strong> 5 business days &bull; <strong>IT Lift:</strong> Zero API access
+            <strong>Delivery:</strong> 5 business days &bull; <strong>IT Lift:</strong> Zero API integration
           </div>
         </div>
 
@@ -566,9 +683,9 @@
             <h3>Human-Gated HR Workflow Automation</h3>
             <p>Targeted automation for Green-Tier workflows where structured inputs and written policies already exist.</p>
             <ul>
-              <li><strong>Approved-Wording FAQ Responders:</strong> Answers recurring payroll, benefits, and holiday-accrual questions strictly from signed markdown.</li>
-              <li><strong>ATS &rarr; HRIS Intake Drafters:</strong> Pre-populates onboarding and IT laptop packets for 1-click HR approval.</li>
-              <li><strong>Deterministic Compliance Trackers:</strong> Daily Form I-9 Section 2 deadline alerts, Swedish overtime-cap alerts, and invoice checks.</li>
+              <li><strong>Approved-Wording FAQ Responders:</strong> Answer recurring payroll, benefits and vacation-accrual questions strictly from signed markdown.</li>
+              <li><strong>ATS &rarr; HRIS Intake Drafters:</strong> Pre-populate onboarding and IT laptop packets for 1-click HR approval.</li>
+              <li><strong>Deterministic Compliance Trackers:</strong> Daily Form I-9 Section 2 deadline alerts, Swedish overtime-cap alerts and invoice checks.</li>
             </ul>
           </div>
           <div class="offer-meta">
@@ -580,11 +697,11 @@
           <div>
             <span class="tag">Risk &amp; Controls</span>
             <h3>Cross-Border AI Governance &amp; SOPs</h3>
-            <p>Establish the operational rules, privacy pipelines, and approval controls required to scale AI safely across U.S. and EU teams.</p>
+            <p>The operational rules, privacy pipelines and approval controls required to scale AI safely across U.S. and EU teams.</p>
             <ul>
-              <li><strong>Jurisdictional Policy Rulebooks:</strong> Structured U.S. Multi-State and Sweden/EU operational guides for HRBPs and managers.</li>
-              <li><strong>PII Sanitization &amp; EU AI Act Gates:</strong> Offline CSV anonymizers, transparency notices, and human oversight logs.</li>
-              <li><strong>Audit-Ready SOP Libraries:</strong> Standardized procedures with mandatory VP, Finance, and Legal sign-off blocks.</li>
+              <li><strong>Jurisdictional Policy Rulebooks:</strong> Structured U.S. Multi-State and Sweden / EU operational guides for HRBPs and managers.</li>
+              <li><strong>PII Sanitization &amp; EU AI Act Gates:</strong> Offline CSV anonymizers, worker transparency notices and human oversight logs.</li>
+              <li><strong>Audit-Ready SOP Libraries:</strong> Standardized procedures with mandatory VP, Finance, Legal and Union sign-off blocks.</li>
             </ul>
           </div>
           <div class="offer-meta">
@@ -599,12 +716,12 @@
       <div class="sec-head">
         <div class="sec-kicker">2-Minute Self-Check</div>
         <h2>See Your Own Numbers Before Booking a Call</h2>
-        <p>100% browser-side math—zero data is transmitted or stored. Select your operating footprint and move the sliders to generate your custom snapshot.</p>
+        <p>100% browser-side math: nothing you enter is transmitted or stored. Pick your operating footprint and move the sliders to build your custom snapshot.</p>
       </div>
 
       <div class="calc-wrap">
         <div class="step-card">
-          <div class="step-header"><span class="step-num">1</span><h3>Your People Ops &amp; Jurisdictional Baseline</h3></div>
+          <div class="step-header"><span class="step-num">1</span><h3>Operating Footprint &amp; Baseline</h3></div>
           <div class="two-col">
             <div>
               <label for="jurisdiction">Operating Footprint</label>
@@ -654,10 +771,11 @@
             <div class="callout-big" id="hoursLost">30.7 hrs / mo ($23,946 / yr)</div>
             <div class="callout-sub" id="complianceLine"></div>
           </div>
+          <p class="note-small">Assumptions: 12 minutes per repeat question, 4.33 weeks per month, $65/hour loaded HR cost. Risk figures are illustrative estimates, not a legal assessment.</p>
         </div>
 
         <div class="step-card">
-          <div class="step-header"><span class="step-num">3</span><h3>Test an AI Workflow Against the 20-Point Governance Gate</h3></div>
+          <div class="step-header"><span class="step-num">3</span><h3>20-Point Governance Gate Simulator</h3></div>
           <label for="preset">Select a Workflow to Evaluate</label>
           <select id="preset" style="margin-bottom: 1rem;">
             <option value="faq">Approved-Wording Payroll &amp; Leave FAQ Responder</option>
@@ -668,19 +786,19 @@
           </select>
           <div class="two-col">
             <div>
-              <label>1. Data Readiness <span class="val-tag" id="dVal">4/5</span></label>
+              <label for="dataScore">1. Data Readiness <span class="val-tag" id="dVal">4/5</span></label>
               <input type="range" id="dataScore" min="1" max="5" value="4" />
             </div>
             <div>
-              <label>2. Policy &amp; CBA Completeness <span class="val-tag" id="pVal">4/5</span></label>
+              <label for="policyScore">2. Policy &amp; CBA Completeness <span class="val-tag" id="pVal">4/5</span></label>
               <input type="range" id="policyScore" min="1" max="5" value="4" />
             </div>
             <div>
-              <label>3. Statutory &amp; EU AI Act Safety <span class="val-tag" id="cVal">5/5</span></label>
+              <label for="compScore">3. Statutory &amp; EU AI Act Safety <span class="val-tag" id="cVal">5/5</span></label>
               <input type="range" id="compScore" min="1" max="5" value="5" />
             </div>
             <div>
-              <label>4. Monthly Hours Saved <span class="val-tag" id="hVal">4/5</span></label>
+              <label for="hoursScore">4. Monthly Hours Saved <span class="val-tag" id="hVal">4/5</span></label>
               <input type="range" id="hoursScore" min="1" max="5" value="4" />
             </div>
           </div>
@@ -689,6 +807,7 @@
             <div class="callout-big" id="totalScore">17 / 20</div>
             <div class="callout-sub" id="verdictText">Immediate Quick Win: High readiness and low compliance risk. Safe to deploy with standard audit logging.</div>
           </div>
+          <p class="note-small">Any AI that scores candidates or recommends hiring, promotion, pay or termination is Red by rule, whatever its score.</p>
         </div>
 
         <div class="step-card" style="border-color: var(--accent);">
@@ -701,10 +820,10 @@
           </div>
           <div class="summary-box" id="narrativeSummary"></div>
           <div class="btn-row">
-            <button class="btn-primary" onclick="openPreFilledEmail()">Request Full Sample Report (Email)</button>
-            <button class="btn-secondary" onclick="copyDiagnostic()">Copy Snapshot &amp; Email to Clipboard</button>
+            <button type="button" class="btn-primary" onclick="openPreFilledEmail()">Request Sample Report (Email)</button>
+            <button type="button" class="btn-secondary" onclick="copyDiagnostic()">Copy Snapshot to Clipboard</button>
           </div>
-          <div class="status-msg" id="copyStatus"></div>
+          <div class="status-msg" id="copyStatus" aria-live="polite"></div>
         </div>
       </div>
     </section>
@@ -717,19 +836,19 @@
       </div>
       <div class="about-grid">
         <div>
-          <p style="margin-top: 0;">I'm <strong>Lina Marie Rafstedt</strong>, an HR Operations &amp; AI Governance Consultant based in San Diego with deep roots in Sweden. Over more than a decade supporting enterprise People Operations, Managing Directors, vendor procurement, and statutory employment compliance workflows, I saw firsthand why technology fails when operational rules and local exceptions live in people's heads instead of auditable systems.</p>
-          <p>I built my diagnostic methodology to give lean U.S. and European HR teams the exact visibility, policy guardrails, and deterministic automation they need to reclaim hours immediately—while giving CFOs, Unions, and Employment Counsel complete confidence in data privacy and human oversight.</p>
+          <p style="margin-top: 0;">I'm <strong>Lina Marie Rafstedt</strong>, an HR Operations &amp; AI Governance Consultant based in San Diego, CA, covering the U.S. and the EU / Nordics, with deep roots in Sweden. Over more than a decade supporting enterprise People Operations, Managing Directors, vendor procurement and statutory employment compliance workflows, I saw firsthand why technology fails when operational rules and local exceptions live in people's heads instead of auditable systems.</p>
+          <p>My thesis is simple: <strong>governance is the speed layer</strong>. I built my diagnostic methodology to give lean U.S. and European HR teams the visibility, policy guardrails and deterministic automation they need to reclaim hours immediately, while giving CFOs, Unions and Employment Counsel confidence in data privacy and human oversight.</p>
           <p style="margin-bottom: 0;">
             <a id="linkedinLink" href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer">Connect on LinkedIn &rarr;</a>
           </p>
         </div>
         <div class="cred-box">
-          <h4>Credentials &amp; Domain Depth</h4>
+          <h4>Credentials &amp; Background</h4>
           <ul>
-            <li><strong>10+ Years Enterprise HR Operations:</strong> Supported 350+ employees &amp; executive leaders across Workday, Concur, Ariba, and onboarding workflows.</li>
-            <li><strong>Enterprise AI Governance:</strong> Shadowed AI Council use-case intake and governance scoring, embedding HR risk pillars into evaluation criteria.</li>
-            <li><strong>Harvard Business Impact Credential:</strong> Completed the <em>Lead in the Age of AI</em> curriculum.</li>
-            <li><strong>Cross-Border Compliance Depth:</strong> U.S. Form I-9 &amp; H-1B HR workflow experience (SHRM U.S. Employment Immigration Specialty familiarity) paired with Swedish/EU labor &amp; privacy operations literacy.</li>
+            <li><strong>10+ Years Enterprise HR Operations:</strong> Supported 350+ employees &amp; Managing Directors across Workday, Concur, Ariba, vendor procurement and executive onboarding.</li>
+            <li><strong>Enterprise AI Governance:</strong> Shadowed enterprise AI Council use-case intake &amp; governance scoring.</li>
+            <li><strong>Harvard Business Impact:</strong> <em>Lead in the Age of AI</em> credential.</li>
+            <li><strong>Cross-Border Compliance:</strong> U.S. Form I-9 &amp; H-1B HR workflow experience (SHRM U.S. Employment Immigration Specialty familiarity) paired with Swedish / EU labor &amp; privacy operations literacy.</li>
           </ul>
         </div>
       </div>
@@ -738,7 +857,8 @@
   </div>
 
   <footer>
-    <strong>Operational Readiness &amp; Privacy Notice:</strong> All calculator math runs 100% locally in your browser—no data is transmitted or stored. This site provides administrative workflow and operational readiness information only and does not constitute legal, tax, or regulatory counsel.
+    <p><strong>Operational Readiness &amp; Non-Legal-Advice Disclaimer:</strong> This site provides administrative workflow and operational readiness information only and does not constitute legal, tax, or regulatory counsel. Statutory references summarize the <code>US-2026</code> and <code>SE-2026</code> rulebooks, last checked against their sources on November 27, 2026; items marked "Law-firm reports" or "To confirm" are not settled law. Laws and collective agreements change, so confirm every rule with qualified employment counsel before acting on it.</p>
+    <p><strong>Browser-Only Privacy Notice:</strong> All self-check math runs 100% locally in your browser. Nothing you enter is transmitted, stored or tracked; an email is only created if you choose to send one from your own mail app.</p>
   </footer>
 
   <script>
@@ -750,9 +870,10 @@
 
     function switchTab(tabId, btnEl) {
       document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => { b.classList.remove('active'); b.setAttribute('aria-selected', 'false'); });
       document.getElementById(tabId).classList.add('active');
       btnEl.classList.add('active');
+      btnEl.setAttribute('aria-selected', 'true');
     }
 
     const els = {
@@ -778,13 +899,21 @@
       custom: { name: 'Custom HR Workflow', vals: null }
     };
 
+    const trackingLabels = {
+      US: 'How do you track 3-business-day Form I-9 Section 2 deadlines?',
+      EU: 'How do you track Swedish kollektivavtal, MBL § 11 and EU AI Act rules?',
+      BOTH: 'How do you track U.S. Form I-9 deadlines and Swedish kollektivavtal / MBL / GDPR rules?'
+    };
+
     els.preset.addEventListener('change', () => {
       const selected = presets[els.preset.value];
       if (selected && selected.vals) {
         [els.d.value, els.p.value, els.c.value, els.h.value] = selected.vals;
-        recalculateAll();
       }
+      recalculateAll();
     });
+
+    function setText(id, text) { document.getElementById(id).textContent = text; }
 
     function recalculateAll() {
       const jur = els.jur.value;
@@ -795,113 +924,147 @@
       const tickets = Number(els.tickets.value);
       const baseErrRate = Number(els.comp.value);
 
-      document.getElementById('hcVal').textContent = hc;
-      document.getElementById('hiresVal').textContent = hires + ' / mo';
-      document.getElementById('remoteVal').textContent = remotePct + '%';
-      document.getElementById('minsVal').textContent = mins + ' mins';
-      document.getElementById('ticketsVal').textContent = tickets + ' / wk';
+      setText('hcVal', hc);
+      setText('hiresVal', hires + ' / mo');
+      setText('remoteVal', remotePct + '%');
+      setText('minsVal', mins + ' mins');
+      setText('ticketsVal', tickets + ' / wk');
 
+      // Step 2: capacity
       const onboardHrs = (hires * mins) / 60;
       const ticketHrs = (tickets * 12 * 4.33) / 60;
       const totalHrs = onboardHrs + ticketHrs;
       const annualDollars = Math.round(totalHrs * 12 * 65);
 
-      const primaryDrain = ticketHrs >= onboardHrs
+      setText('primaryDrainLabel', ticketHrs >= onboardHrs
         ? `Primary Bottleneck: Repetitive Support Queue (${ticketHrs.toFixed(1)} hrs/mo)`
-        : `Primary Bottleneck: Manual Offer-to-HRIS Handoffs (${onboardHrs.toFixed(1)} hrs/mo)`;
-      document.getElementById('primaryDrainLabel').textContent = primaryDrain;
-      document.getElementById('hoursLost').textContent = `${totalHrs.toFixed(1)} hrs / mo ($${annualDollars.toLocaleString()} / yr)`;
+        : `Primary Bottleneck: Manual Offer-to-HRIS Handoffs (${onboardHrs.toFixed(1)} hrs/mo)`);
+      setText('hoursLost', `${totalHrs.toFixed(1)} hrs / mo ($${annualDollars.toLocaleString()} / yr)`);
 
+      // Step 2: jurisdiction-specific risk
       const annualHires = hires * 12;
+      const remoteHires = Math.round(annualHires * remotePct / 100);
       const remoteMultiplier = 1 + (remotePct / 100) * 0.4;
       const estFlawed = Math.max(1, Math.round(annualHires * baseErrRate * remoteMultiplier));
       const minFine = estFlawed * 288;
       const maxFine = estFlawed * 2861;
       const fineRangeStr = `$${minFine.toLocaleString()} – $${maxFine.toLocaleString()}`;
 
+      setText('compTrackingLabel', trackingLabels[jur]);
       let riskSummaryShort = fineRangeStr;
+      let riskSentence = '';
       if (jur === 'US') {
-        document.getElementById('compTrackingLabel').textContent = 'How do you track 3-business-day Form I-9 Section 2 deadlines?';
-        document.getElementById('sumRiskTitle').textContent = 'Form I-9 Exposure';
-        document.getElementById('complianceLine').textContent =
-          `U.S. Form I-9 Exposure (~${estFlawed} at-risk forms/yr across ${annualHires} hires): ${fineRangeStr} potential statutory penalty range (2026 ICE rules).`;
+        setText('sumRiskTitle', 'Form I-9 Exposure');
+        riskSentence = `U.S. Form I-9 exposure: ~${estFlawed} at-risk forms/yr across ${annualHires} hires, or ${fineRangeStr} at the $288–$2,861 per-form paperwork penalty range (28 CFR 85.5). ~${remoteHires} remote hires/yr also need their work state's overtime, meal/rest break and final-pay rules mapped.`;
       } else if (jur === 'EU') {
-        document.getElementById('compTrackingLabel').textContent = 'How do you track Swedish CBA (Kollektivavtal), MBL & EU AI Act rules?';
-        document.getElementById('sumRiskTitle').textContent = 'EU / SE Governance Gate';
-        riskSummaryShort = 'DPIA + MBL Required';
-        document.getElementById('complianceLine').textContent =
-          `Sweden / EU Governance Check: ~${estFlawed} hires/yr require verified CBA (Kollektivavtal) leave/overtime mapping, GDPR data minimization, and MBL union review before AI rollout.`;
+        setText('sumRiskTitle', 'EU / SE Governance Gate');
+        riskSummaryShort = 'MBL § 11 + GDPR + AI Act Gate';
+        riskSentence = `Sweden / EU governance check: ~${estFlawed} hires/yr are at risk of a leave, overtime or holiday-pay mapping error against Swedish law or your kollektivavtal. Before an AI tool affecting staff goes live, plan for GDPR data minimization and, where a collective agreement applies, MBL § 11 union negotiation. EU AI Act high-risk obligations for HR AI in recruitment, promotion or termination are expected to apply from Dec 2, 2027 (law-firm reports).`;
       } else {
-        document.getElementById('compTrackingLabel').textContent = 'How do you track U.S. Form I-9 deadlines & EU/Swedish CBA + GDPR rules?';
-        document.getElementById('sumRiskTitle').textContent = 'Cross-Border Exposure';
-        riskSummaryShort = `${fineRangeStr} + EU/SE Gate`;
-        document.getElementById('complianceLine').textContent =
-          `Cross-Border Exposure: ${fineRangeStr} estimated U.S. Form I-9 exposure plus mandatory EU GDPR SCCs, Swedish CBA checks, and MBL union consultation gates.`;
+        setText('sumRiskTitle', 'Cross-Border Exposure');
+        riskSummaryShort = `${fineRangeStr} + EU / SE Gate`;
+        riskSentence = `Cross-border exposure: an estimated ${fineRangeStr} in U.S. Form I-9 paperwork penalties, plus GDPR transfer controls for U.S. vendors, Swedish kollektivavtal checks and MBL § 11 negotiation gates before any AI rollout. ~${remoteHires} remote / cross-border hires/yr need work-location rules mapped.`;
       }
+      setText('complianceLine', riskSentence);
 
+      // Step 3: governance gate
       const d = Number(els.d.value), p = Number(els.p.value), c = Number(els.c.value), h = Number(els.h.value);
-      document.getElementById('dVal').textContent = d + '/5';
-      document.getElementById('pVal').textContent = p + '/5';
-      document.getElementById('cVal').textContent = c + '/5';
-      document.getElementById('hVal').textContent = h + '/5';
+      setText('dVal', d + '/5');
+      setText('pVal', p + '/5');
+      setText('cVal', c + '/5');
+      setText('hVal', h + '/5');
 
       const total = d + p + c + h;
-      document.getElementById('totalScore').textContent = `${total} / 20`;
+      setText('totalScore', `${total} / 20`);
 
       const badge = document.getElementById('tierBadge');
-      const verdict = document.getElementById('verdictText');
-      let tierShort = 'Green';
-
-      if (c <= 2 || d <= 1 || p <= 1) {
-        tierShort = 'Red (Blocked)';
+      let tierShort;
+      let verdict;
+      if (els.preset.value === 'bonus' || c <= 2 || d <= 1 || p <= 1) {
+        tierShort = 'Red';
         badge.className = 'badge badge-red';
         badge.textContent = 'Red Tier — Gated / Human-Only';
-        verdict.textContent = 'Blocked: Missing written policy/CBA rules or high statutory/EU AI Act risk. Establish human approval gates before automating.';
+        verdict = 'Blocked: missing written policy / CBA rules or high statutory / EU AI Act risk. Keep the decision human-only behind VP, CFO, Legal and Union sign-off.';
       } else if (d <= 2 || p <= 2 || total < 15) {
-        tierShort = 'Yellow (Human-Verified)';
+        tierShort = 'Yellow';
         badge.className = 'badge badge-yellow';
         badge.textContent = 'Yellow Tier — Human-Verified';
-        verdict.textContent = 'Phase 1 / 2 Candidate: Safe for draft-only tracking or deterministic alerts with mandatory human sign-off.';
+        verdict = 'Phase 1 / 2 Candidate: safe for draft-only output or deterministic alerts with mandatory human sign-off.';
       } else {
-        tierShort = 'Green (Phase 1 Ready)';
+        tierShort = 'Green';
         badge.className = 'badge badge-green';
         badge.textContent = 'Green Tier — Ready for Phase 1';
-        verdict.textContent = 'Immediate Quick Win: High readiness and low compliance risk. Safe to deploy with standard audit logging.';
+        verdict = 'Immediate Quick Win: high readiness and low compliance risk. Safe to deploy with 1-click HR approval and standard audit logging.';
       }
+      setText('verdictText', verdict);
 
-      document.getElementById('sumHours').textContent = `${totalHrs.toFixed(1)} hrs / mo`;
-      document.getElementById('sumDollars').textContent = `$${annualDollars.toLocaleString()} / yr`;
-      document.getElementById('sumRiskVal').textContent = riskSummaryShort;
-      document.getElementById('sumGate').textContent = `${total}/20 ${tierShort.split(' ')[0]}`;
+      // Step 4: snapshot
+      setText('sumHours', `${totalHrs.toFixed(1)} hrs / mo`);
+      setText('sumDollars', `$${annualDollars.toLocaleString()} / yr`);
+      setText('sumRiskVal', riskSummaryShort);
+      setText('sumGate', `${total}/20 ${tierShort}`);
 
-      const jurLabel = jur === 'US' ? 'United States' : jur === 'EU' ? 'Europe / Sweden' : 'Cross-Border (U.S. + Europe/Sweden)';
-      const wfName = presets[els.preset.value]?.name || 'Custom HR Workflow';
-      document.getElementById('narrativeSummary').innerHTML =
-        `<strong>Readout Summary (${jurLabel}):</strong> For a <strong>${hc}-person</strong> organization hiring ~<strong>${hires}/month</strong> (${remotePct}% remote/cross-border), manual onboarding handoffs and repeat support questions consume roughly <strong>${totalHrs.toFixed(1)} hours/month</strong> (~$${annualDollars.toLocaleString()}/yr), with <strong>${riskSummaryShort}</strong> in statutory governance exposure. Your tested workflow (<em>${wfName}</em>) scored <strong>${total}/20 — ${tierShort}</strong>.`;
+      const jurLabel = jur === 'US' ? 'United States' : jur === 'EU' ? 'Europe / Sweden' : 'Cross-Border (U.S. + Europe / Sweden)';
+      const wfName = (presets[els.preset.value] || presets.custom).name;
+      const summary = document.getElementById('narrativeSummary');
+      summary.innerHTML = '';
+      const parts = [
+        ['strong', `Readout Summary — ${jurLabel}: `],
+        ['', 'For a '], ['strong', `${hc}-person`], ['', ' organization hiring ~'], ['strong', `${hires}/month`],
+        ['', ` (${remotePct}% remote / cross-border), the primary bottleneck is ${ticketHrs >= onboardHrs ? 'the repeat support queue' : 'manual offer-to-HRIS handoffs'}. Manual handoffs and repeat questions consume roughly `],
+        ['strong', `${totalHrs.toFixed(1)} hours/month`], ['', ` (~$${annualDollars.toLocaleString()}/yr). Statutory governance exposure: `],
+        ['strong', riskSummaryShort], ['', '. Tested workflow ('], ['em', wfName], ['', ') scored '],
+        ['strong', `${total}/20 — ${tierShort} Tier`], ['', '.']
+      ];
+      parts.forEach(([tag, text]) => {
+        const node = tag ? document.createElement(tag) : document.createTextNode(text);
+        if (tag) node.textContent = text;
+        summary.appendChild(node);
+      });
     }
 
     function buildPayload() {
       const summaryText = document.getElementById('narrativeSummary').innerText;
-      return `Hi Lina,\n\nI just ran the HR Ops Self-Check on your site:\n${summaryText}\n\nI'd love to review a full sample Executive Report from your 5-Day Remote Diagnostic.`;
+      const riskText = document.getElementById('complianceLine').innerText;
+      return `Hi Lina,\n\nI just ran the HR Ops Self-Check on your site:\n\n${summaryText}\n\n${riskText}\n\nI'd love to review a sample Executive Report from your 5-Day Remote HR Workflow & AI Readiness Diagnostic.`;
     }
 
+    const SUBJECT = 'Sample 5-Day HR Workflow & AI Readiness Report Request';
+
     function openPreFilledEmail() {
-      const subject = encodeURIComponent('Sample 5-Day HR Workflow & AI Readiness Report Request');
-      const body = encodeURIComponent(buildPayload());
-      window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+      window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(SUBJECT)}&body=${encodeURIComponent(buildPayload())}`;
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
     }
 
     function copyDiagnostic() {
-      const fullCopy = `To: ${CONTACT_EMAIL}\nSubject: Sample 5-Day HR Workflow & AI Readiness Report Request\n\n${buildPayload()}`;
-      navigator.clipboard.writeText(fullCopy).then(() => {
-        document.getElementById('copyStatus').textContent =
-          `Copied your custom readout + ${CONTACT_EMAIL} to clipboard! Paste into any email client to request your sample report.`;
-      });
+      const fullCopy = `To: ${CONTACT_EMAIL}\nSubject: ${SUBJECT}\n\n${buildPayload()}`;
+      const status = document.getElementById('copyStatus');
+      const done = () => { status.textContent = `Snapshot copied. Paste it into any email to ${CONTACT_EMAIL} to request your sample report.`; };
+      const failed = () => { status.textContent = 'Your browser blocked copying. Use the email button instead.'; };
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(fullCopy).then(done, () => (fallbackCopy(fullCopy) ? done() : failed()));
+      } else {
+        fallbackCopy(fullCopy) ? done() : failed();
+      }
     }
 
-    [els.jur, els.hc, els.hires, els.remote, els.mins, els.tickets, els.comp].forEach(el =>
-      el.addEventListener('input', recalculateAll)
-    );
+    [els.jur, els.hc, els.hires, els.remote, els.mins, els.tickets, els.comp].forEach(el => {
+      el.addEventListener('input', recalculateAll);
+      el.addEventListener('change', recalculateAll);
+    });
     [els.d, els.p, els.c, els.h].forEach(el =>
       el.addEventListener('input', () => { els.preset.value = 'custom'; recalculateAll(); })
     );
