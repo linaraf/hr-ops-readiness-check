@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HR Ops Bottleneck &amp; AI Readiness Calculator</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --green: #22c55e;
+      --yellow: #eab308;
+      --red: #ef4444;
+    }
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); margin: 0; padding: 2rem 1rem; line-height: 1.5; }
+    .container { max-width: 980px; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 2rem; }
+    .trust-pill {
+      display: inline-block; background: rgba(34,197,94,0.12); color: var(--green);
+      border: 1px solid rgba(34,197,94,0.4); padding: 0.3rem 0.85rem; border-radius: 999px;
+      font-size: 0.8rem; font-weight: 600; margin-bottom: 0.75rem;
+    }
+    header h1 { font-size: 2rem; margin: 0.25rem 0 0.5rem; }
+    header p { color: var(--muted); max-width: 700px; margin: 0 auto; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(430px, 1fr)); gap: 1.5rem; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; }
+    .card h2 { font-size: 1.2rem; margin-top: 0; border-bottom: 1px solid var(--border); padding-bottom: 0.75rem; }
+    label { display: block; font-size: 0.9rem; margin: 0.95rem 0 0.35rem; color: #e2e8f0; font-weight: 500; }
+    input[type="number"], select, input[type="range"] { width: 100%; }
+    input[type="number"], select {
+      background: #0f172a; border: 1px solid var(--border); color: var(--text);
+      padding: 0.55rem; border-radius: 6px; font-size: 0.95rem;
+    }
+    .row-val { float: right; color: var(--accent); font-weight: 700; }
+    .toggle-row {
+      display: flex; align-items: center; gap: 0.6rem; margin-top: 1.1rem;
+      padding: 0.65rem; background: #0f172a; border-radius: 8px; border: 1px solid var(--border);
+    }
+    .toggle-row input { width: auto; accent-color: var(--accent); }
+    .toggle-row label { margin: 0; cursor: pointer; font-size: 0.88rem; }
+    .result-box { background: #0f172a; border-radius: 8px; padding: 1.2rem; margin-top: 1.2rem; border-left: 4px solid var(--accent); }
+    .big-num { font-size: 1.75rem; font-weight: 800; margin: 0.2rem 0; }
+    .sub-metric { font-size: 0.9rem; color: #cbd5e1; margin-top: 0.4rem; }
+    .badge { display: inline-block; padding: 0.25rem 0.65rem; border-radius: 999px; font-size: 0.78rem; font-weight: 700; text-transform: uppercase; }
+    .badge-green { background: rgba(34,197,94,0.18); color: var(--green); border: 1px solid var(--green); }
+    .badge-yellow { background: rgba(234,179,8,0.18); color: var(--yellow); border: 1px solid var(--yellow); }
+    .badge-red { background: rgba(239,68,68,0.18); color: var(--red); border: 1px solid var(--red); }
+    .cta { text-align: center; margin-top: 2rem; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1.75rem; }
+    .btn {
+      display: inline-block; margin-top: 0.85rem; background: var(--accent); color: #0f172a;
+      font-weight: 700; padding: 0.75rem 1.5rem; border-radius: 8px; border: none; cursor: pointer; font-size: 0.95rem;
+    }
+    .btn:hover { opacity: 0.92; }
+    .disclaimer { color: var(--muted); font-size: 0.78rem; margin-top: 1.5rem; text-align: center; max-width: 820px; margin-left: auto; margin-right: auto; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="trust-pill">Zero-Network Verified &bull; 100% Client-Side Math &bull; No Data Stored</div>
+      <h1>HR Ops Bottleneck &amp; AI Readiness Self-Check</h1>
+      <p>Quantify monthly hours lost to manual HR handoffs and evaluate whether a workflow is ready for safe AI automation—before touching your live HRIS.</p>
+    </header>
+
+    <div class="grid">
+      <!-- Panel 1: Manual Handoff & Bottleneck Estimator -->
+      <div class="card">
+        <h2>1. Monthly HR Ops Bottleneck Estimator</h2>
+
+        <label for="monthlyHires">Monthly New Hires <span class="row-val" id="hiresVal">12 / mo</span></label>
+        <input type="range" id="monthlyHires" min="1" max="60" value="12" />
+
+        <label for="handoffMins">Manual Data Entry per Hire (ATS &rarr; HRIS &rarr; IT Ticket) <span class="row-val" id="minsVal">45 mins</span></label>
+        <input type="range" id="handoffMins" min="10" max="120" step="5" value="45" />
+
+        <label for="weeklyTickets">Weekly Repetitive HR / Payroll Questions (Slack/Email) <span class="row-val" id="ticketsVal">25 / wk</span></label>
+        <input type="range" id="weeklyTickets" min="0" max="150" step="5" value="25" />
+
+        <div class="toggle-row">
+          <input type="checkbox" id="i9Toggle" checked />
+          <label for="i9Toggle">Include Remote Form I-9 Deadline Exposure Check (2025 ICE Schedule)</label>
+        </div>
+
+        <div class="result-box">
+          <div>Estimated Manual Capacity Lost:</div>
+          <div class="big-num" id="hoursLost">30.7 hrs / mo</div>
+          <div class="sub-metric" id="annualCost">~$23,946 / yr in recoverable HR Ops capacity (at $65/hr loaded cost)</div>
+          <div class="sub-metric" id="i9Line" style="color: #fbbf24; margin-top: 0.6rem;"></div>
+        </div>
+      </div>
+
+      <!-- Panel 2: 20-Point AI Readiness Scorecard -->
+      <div class="card">
+        <h2>2. 20-Point HR AI Readiness Scorecard</h2>
+        <label for="preset">Load Sample Workflow</label>
+        <select id="preset">
+          <option value="custom">Custom Workflow (Adjust Sliders Below)</option>
+          <option value="faq">Approved-Wording Payroll FAQ Responder (4, 4, 5, 4)</option>
+          <option value="onboard">ATS-to-HRIS Onboarding Checklist Drafter (4, 4, 4, 4)</option>
+          <option value="i9">Remote Form I-9 Deadline Alert Tracker (3, 4, 3, 4)</option>
+          <option value="bonus">Autonomous Spot-Bonus Payout Bot (1, 1, 1, 2)</option>
+        </select>
+
+        <label>Data Readiness (Structured CSV/system exports?) <span class="row-val" id="dVal">3/5</span></label>
+        <input type="range" id="dataScore" min="1" max="5" value="3" />
+
+        <label>Policy Completeness (Written rules &amp; approval thresholds?) <span class="row-val" id="pVal">3/5</span></label>
+        <input type="range" id="policyScore" min="1" max="5" value="3" />
+
+        <label>Compliance Safety (5 = Low legal/payout exposure) <span class="row-val" id="cVal">3/5</span></label>
+        <input type="range" id="compScore" min="1" max="5" value="3" />
+
+        <label>Monthly Manual Hours Saved <span class="row-val" id="hVal">4/5</span></label>
+        <input type="range" id="hoursScore" min="1" max="5" value="4" />
+
+        <div class="result-box">
+          <span class="badge badge-yellow" id="tierBadge">Yellow Tier</span>
+          <div class="big-num" id="totalScore">13 / 20</div>
+          <div id="verdictText" style="font-size: 0.92rem;">Phase 1 / 2 Candidate — Safe for draft-only tracking with human sign-off.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cta">
+      <h2>Want a 5-Day Remote HR Workflow &amp; Governance Diagnostic?</h2>
+      <p style="color: var(--muted); max-width: 640px; margin: 0 auto;">Get SIPOC workflow maps, human-gated SOP drafts, deterministic validation scripts, and a 0-FAIL security scorecard—delivered 100% remotely with zero IT integration.</p>
+      <button class="btn" id="copyBtn" onclick="copyEmail()">Copy Diagnostic Inquiry Email</button>
+      <div id="copyStatus" style="font-size: 0.85rem; color: var(--green); margin-top: 0.5rem;"></div>
+    </div>
+
+    <p class="disclaimer">
+      <strong>Operational Readiness Disclaimer:</strong> This interactive tool provides administrative workflow and operational readiness estimates only. It does not constitute legal, tax, or regulatory counsel. All HR policy changes and Form I-9 remediation steps should be reviewed by qualified employment counsel.
+    </p>
+  </div>
+
+  <script>
+    const hiresEl = document.getElementById('monthlyHires');
+    const minsEl = document.getElementById('handoffMins');
+    const ticketsEl = document.getElementById('weeklyTickets');
+    const i9El = document.getElementById('i9Toggle');
+
+    function updateBottlenecks() {
+      const hires = Number(hiresEl.value);
+      const mins = Number(minsEl.value);
+      const tickets = Number(ticketsEl.value);
+      document.getElementById('hiresVal').textContent = hires + ' / mo';
+      document.getElementById('minsVal').textContent = mins + ' mins';
+      document.getElementById('ticketsVal').textContent = tickets + ' / wk';
+
+      const onboardHrs = (hires * mins) / 60;
+      const ticketHrs = (tickets * 12 * 4.33) / 60;
+      const totalHrs = onboardHrs + ticketHrs;
+      const annualDollars = Math.round(totalHrs * 12 * 65).toLocaleString();
+
+      document.getElementById('hoursLost').textContent = totalHrs.toFixed(1) + ' hrs / mo';
+      document.getElementById('annualCost').textContent = '~$' + annualDollars + ' / yr in recoverable HR Ops capacity (at $65/hr loaded cost)';
+
+      const i9Line = document.getElementById('i9Line');
+      if (i9El.checked) {
+        const annualHires = hires * 12;
+        const estFlawed = Math.max(1, Math.round(annualHires * 0.12));
+        const minFine = (estFlawed * 288).toLocaleString();
+        const maxFine = (estFlawed * 2861).toLocaleString();
+        i9Line.textContent = `Form I-9 Check (~12% manual tracking error rate = ${estFlawed} forms/yr): $${minFine} – $${maxFine} potential exposure (2025 ICE schedule).`;
+      } else {
+        i9Line.textContent = '';
+      }
+    }
+
+    const dEl = document.getElementById('dataScore');
+    const pEl = document.getElementById('policyScore');
+    const cEl = document.getElementById('compScore');
+    const hEl = document.getElementById('hoursScore');
+    const presetEl = document.getElementById('preset');
+
+    presetEl.addEventListener('change', () => {
+      const map = { faq: [4,4,5,4], onboard: [4,4,4,4], i9: [3,4,3,4], bonus: [1,1,1,2] };
+      if (map[presetEl.value]) {
+        [dEl.value, pEl.value, cEl.value, hEl.value] = map[presetEl.value];
+        updateScorecard();
+      }
+    });
+
+    function updateScorecard() {
+      const d = Number(dEl.value), p = Number(pEl.value), c = Number(cEl.value), h = Number(hEl.value);
+      document.getElementById('dVal').textContent = d + '/5';
+      document.getElementById('pVal').textContent = p + '/5';
+      document.getElementById('cVal').textContent = c + '/5';
+      document.getElementById('hVal').textContent = h + '/5';
+      const total = d + p + c + h;
+      document.getElementById('totalScore').textContent = total + ' / 20';
+
+      const badge = document.getElementById('tierBadge');
+      const verdict = document.getElementById('verdictText');
+
+      if (c <= 2 || d <= 1 || p <= 1) {
+        badge.className = 'badge badge-red';
+        badge.textContent = 'Red Tier — Gated / Human-Only';
+        verdict.textContent = 'Blocked: Missing written policy/data or high statutory/financial exposure. Fix prerequisites first.';
+      } else if (d <= 2 || p <= 2 || total < 15) {
+        badge.className = 'badge badge-yellow';
+        badge.textContent = 'Yellow Tier — Human-Verified';
+        verdict.textContent = 'Phase 1 / 2 Candidate: Safe for draft-only tracking or deterministic alerts with human sign-off.';
+      } else {
+        badge.className = 'badge badge-green';
+        badge.textContent = 'Green Tier — Ready for Phase 1';
+        verdict.textContent = 'Immediate Quick Win: High readiness and low compliance risk. Safe to deploy with standard audit logging.';
+      }
+    }
+
+    function copyEmail() {
+      const email = 'lina.rafstedt@gmail.com';
+      navigator.clipboard.writeText(email).then(() => {
+        document.getElementById('copyStatus').textContent = 'Copied ' + email + ' — send a note to request a sample 5-day Executive Report.';
+      });
+    }
+
+    [hiresEl, minsEl, ticketsEl, i9El].forEach(el => el.addEventListener('input', updateBottlenecks));
+    [dEl, pEl, cEl, hEl].forEach(el => el.addEventListener('input', () => { presetEl.value = 'custom'; updateScorecard(); }));
+    updateBottlenecks();
+    updateScorecard();
+  </script>
+</body>
+</html>
