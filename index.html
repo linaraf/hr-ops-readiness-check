@@ -3,282 +3,552 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HR Operations &amp; AI Readiness Self-Check | 5-Day Remote Diagnostic</title>
+  <title>Lina Marie Rafstedt | Governance-First HR Operations &amp; AI Architecture</title>
+  <meta name="description" content="Stop automating broken HR workflows. Reclaim 25–40+ hours/month, eliminate Form I-9 and policy blind spots, and deploy human-gated AI workflows in 5 days—with zero IT integration." />
+  <meta property="og:title" content="Lina Marie Rafstedt | Governance-First HR Operations & AI Architecture" />
+  <meta property="og:description" content="Why most HR AI pilots stall at CFO & Legal review—and how to deploy safe, human-gated HR automation in 5 days." />
+  <meta property="og:type" content="website" />
   <style>
     :root {
-      --bg: #0b1120;
-      --surface: #131c31;
-      --surface-alt: #0f172a;
-      --border: #26334d;
-      --text: #f8fafc;
-      --muted: #94a3b8;
+      --bg: #090e1a;
+      --surface: #111827;
+      --surface-alt: #0b1222;
+      --border: #1f2937;
+      --border-accent: #38bdf8;
+      --text: #f9fafb;
+      --muted: #9ca3af;
       --accent: #38bdf8;
+      --accent-hover: #7dd3fc;
       --green: #22c55e;
       --yellow: #eab308;
       --red: #ef4444;
     }
-    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: var(--bg); color: var(--text); margin: 0; padding: 0; line-height: 1.6; }
-    .container { max-width: 860px; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); margin: 0; padding: 0; line-height: 1.65; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Navigation */
+    nav {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(9, 14, 26, 0.92); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1080px; margin: 0 auto; padding: 0.95rem 1.25rem;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem;
+    }
+    .brand { font-weight: 800; font-size: 1.05rem; color: var(--text); letter-spacing: -0.01em; }
+    .brand span { color: var(--accent); }
+    .nav-links { display: flex; gap: 1.35rem; font-size: 0.88rem; font-weight: 500; }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 1.25rem 4rem; }
+    section { padding: 4rem 0; border-bottom: 1px solid var(--border); }
+    section:last-of-type { border-bottom: none; }
 
     /* Hero */
-    .hero { text-align: center; padding-bottom: 2rem; border-bottom: 1px solid var(--border); margin-bottom: 2.25rem; }
-    .trust-pill {
-      display: inline-block; background: rgba(34,197,94,0.12); color: var(--green);
-      border: 1px solid rgba(34,197,94,0.35); padding: 0.3rem 0.9rem; border-radius: 999px;
-      font-size: 0.78rem; font-weight: 600; letter-spacing: 0.02em; margin-bottom: 1rem;
+    .hero { text-align: center; padding: 4.5rem 0 4rem; border-bottom: 1px solid var(--border); }
+    .pill {
+      display: inline-block; background: rgba(56,189,248,0.12); color: var(--accent);
+      border: 1px solid rgba(56,189,248,0.35); padding: 0.35rem 0.95rem; border-radius: 999px;
+      font-size: 0.78rem; font-weight: 700; letter-spacing: 0.03em; text-transform: uppercase; margin-bottom: 1.15rem;
     }
-    .hero h1 { font-size: 2.15rem; line-height: 1.2; margin: 0 0 0.75rem; }
-    .hero p { color: var(--muted); font-size: 1.05rem; max-width: 680px; margin: 0 auto 1.25rem; }
-    .progress-bar {
-      display: flex; justify-content: center; gap: 0.5rem; flex-wrap: wrap; font-size: 0.8rem; color: var(--muted);
-    }
-    .progress-step { background: var(--surface); border: 1px solid var(--border); padding: 0.3rem 0.75rem; border-radius: 6px; }
-    .progress-step strong { color: var(--accent); }
+    .hero h1 { font-size: 2.75rem; line-height: 1.15; max-width: 880px; margin: 0 auto 1.15rem; letter-spacing: -0.025em; }
+    .hero h1 span { color: var(--accent); }
+    .hero p { color: var(--muted); font-size: 1.14rem; max-width: 740px; margin: 0 auto 2rem; }
+    .hero-actions { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
 
-    /* Step Cards */
+    .btn-primary {
+      display: inline-block; background: var(--accent); color: #090e1a; font-weight: 700;
+      padding: 0.9rem 1.65rem; border-radius: 8px; border: none; cursor: pointer; font-size: 0.96rem;
+    }
+    .btn-primary:hover { background: var(--accent-hover); text-decoration: none; }
+    .btn-secondary {
+      display: inline-block; background: var(--surface); color: var(--text); font-weight: 600;
+      padding: 0.9rem 1.65rem; border-radius: 8px; border: 1px solid var(--border); cursor: pointer; font-size: 0.96rem;
+    }
+    .btn-secondary:hover { border-color: var(--accent); text-decoration: none; }
+
+    /* Executive Stats Bar */
+    .stat-strip {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem;
+      margin-top: 3rem; text-align: left;
+    }
+    .stat-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem; }
+    .stat-card strong { display: block; font-size: 1.65rem; color: var(--accent); line-height: 1.2; margin-bottom: 0.25rem; }
+    .stat-card span { font-size: 0.85rem; color: var(--muted); }
+
+    /* Section Headers */
+    .sec-head { margin-bottom: 2.25rem; }
+    .sec-kicker { color: var(--accent); font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; }
+    .sec-head h2 { font-size: 1.95rem; margin: 0.25rem 0 0.6rem; letter-spacing: -0.015em; }
+    .sec-head p { color: var(--muted); max-width: 720px; margin: 0; font-size: 1.02rem; }
+
+    /* Paradigm Shift Comparison */
+    .compare-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 1.5rem; }
+    .compare-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 1.75rem; }
+    .compare-card.bad { border-top: 4px solid var(--red); }
+    .compare-card.good { border-top: 4px solid var(--green); }
+    .compare-card h3 { margin: 0 0 1rem; font-size: 1.2rem; }
+    .compare-card ul { padding-left: 1.2rem; margin: 0; color: #d1d5db; font-size: 0.93rem; }
+    .compare-card li { margin-bottom: 0.65rem; }
+
+    /* Offer Cards */
+    .cards-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.4rem; }
+    .offer-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 1.75rem; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .offer-card.featured { border-color: var(--accent); box-shadow: 0 0 0 1px rgba(56,189,248,0.22); }
+    .tag {
+      display: inline-block; font-size: 0.72rem; font-weight: 700; text-transform: uppercase;
+      padding: 0.22rem 0.65rem; border-radius: 6px; background: rgba(56,189,248,0.14); color: var(--accent); margin-bottom: 0.8rem;
+    }
+    .offer-card h3 { font-size: 1.22rem; margin: 0 0 0.65rem; }
+    .offer-card p { color: var(--muted); font-size: 0.92rem; margin: 0 0 1.1rem; }
+    .offer-card ul { padding-left: 1.15rem; margin: 0 0 1.35rem; color: #d1d5db; font-size: 0.89rem; }
+    .offer-card li { margin-bottom: 0.5rem; }
+    .offer-meta { border-top: 1px solid var(--border); padding-top: 0.9rem; font-size: 0.84rem; color: var(--muted); }
+    .offer-meta strong { color: var(--text); }
+
+    /* Sample Deliverable Preview */
+    .preview-shell {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden;
+    }
+    .preview-bar {
+      background: #0f172a; padding: 0.75rem 1.25rem; border-bottom: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center; font-size: 0.82rem; color: var(--muted);
+    }
+    .preview-body { padding: 1.65rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; margin-top: 0.75rem; }
+    th, td { text-align: left; padding: 0.75rem; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-weight: 600; font-size: 0.8rem; text-transform: uppercase; }
+
+    /* Calculator Embed */
+    .calc-wrap { max-width: 880px; margin: 0 auto; }
     .step-card {
       background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
-      padding: 1.75rem; margin-bottom: 1.75rem;
+      padding: 1.65rem; margin-bottom: 1.4rem;
     }
-    .step-header { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem; }
+    .step-header { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.75rem; }
     .step-num {
-      background: var(--accent); color: #0b1120; font-weight: 800; font-size: 0.85rem;
+      background: var(--accent); color: #090e1a; font-weight: 800; font-size: 0.85rem;
       width: 28px; height: 28px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
-    .step-header h2 { font-size: 1.25rem; margin: 0; }
-    .step-desc { color: var(--muted); font-size: 0.92rem; margin: 0 0 1.25rem; }
-
-    .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem; }
-    label { display: block; font-size: 0.88rem; margin-bottom: 0.35rem; color: #e2e8f0; font-weight: 500; }
+    .step-header h3 { font-size: 1.15rem; margin: 0; }
+    .step-desc { color: var(--muted); font-size: 0.9rem; margin: 0 0 1.15rem; }
+    .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.15rem; }
+    label { display: block; font-size: 0.86rem; margin-bottom: 0.35rem; color: #e5e7eb; font-weight: 500; }
     .val-tag { float: right; color: var(--accent); font-weight: 700; }
     input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
     select {
       width: 100%; background: var(--surface-alt); border: 1px solid var(--border); color: var(--text);
-      padding: 0.6rem 0.75rem; border-radius: 8px; font-size: 0.92rem;
+      padding: 0.6rem 0.75rem; border-radius: 8px; font-size: 0.9rem;
     }
-
     .callout {
       background: var(--surface-alt); border-left: 4px solid var(--accent); border-radius: 8px;
-      padding: 1rem 1.2rem; margin-top: 1.25rem;
+      padding: 1rem 1.2rem; margin-top: 1.15rem;
     }
-    .callout-title { font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
-    .callout-big { font-size: 1.65rem; font-weight: 800; margin: 0.15rem 0; }
-    .callout-sub { font-size: 0.88rem; color: #cbd5e1; }
-
-    .badge { display: inline-block; padding: 0.25rem 0.7rem; border-radius: 999px; font-size: 0.76rem; font-weight: 700; text-transform: uppercase; }
+    .callout-title { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+    .callout-big { font-size: 1.5rem; font-weight: 800; margin: 0.15rem 0; }
+    .callout-sub { font-size: 0.86rem; color: #d1d5db; }
+    .badge { display: inline-block; padding: 0.22rem 0.65rem; border-radius: 999px; font-size: 0.74rem; font-weight: 700; text-transform: uppercase; }
     .badge-green { background: rgba(34,197,94,0.16); color: var(--green); border: 1px solid var(--green); }
     .badge-yellow { background: rgba(234,179,8,0.16); color: var(--yellow); border: 1px solid var(--yellow); }
     .badge-red { background: rgba(239,68,68,0.16); color: var(--red); border: 1px solid var(--red); }
 
+    .summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0.85rem; margin-bottom: 1rem; }
+    .metric-tile { background: var(--surface-alt); padding: 0.8rem; border-radius: 8px; border: 1px solid var(--border); }
+    .metric-tile span { display: block; font-size: 0.76rem; color: var(--muted); }
+    .metric-tile strong { font-size: 1.15rem; color: var(--text); }
     .summary-box {
       background: var(--surface-alt); border: 1px solid var(--border); border-radius: 10px;
-      padding: 1.25rem; font-size: 0.92rem; color: #e2e8f0; margin-bottom: 1.25rem;
+      padding: 1.1rem; font-size: 0.9rem; color: #e5e7eb; margin-bottom: 1.15rem;
     }
-    .summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin-bottom: 1rem; }
-    .metric-tile { background: var(--surface); padding: 0.85rem; border-radius: 8px; border: 1px solid var(--border); }
-    .metric-tile span { display: block; font-size: 0.78rem; color: var(--muted); }
-    .metric-tile strong { font-size: 1.25rem; color: var(--text); }
+    .btn-row { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+    .status-msg { font-size: 0.84rem; color: var(--green); margin-top: 0.6rem; min-height: 1.2rem; }
 
-    .roadmap { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.9rem; margin: 1.25rem 0 1.5rem; }
-    .road-item { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 8px; padding: 0.9rem; font-size: 0.85rem; }
-    .road-item strong { display: block; color: var(--accent); margin-bottom: 0.25rem; }
-
-    .btn-primary {
-      display: inline-block; background: var(--accent); color: #0b1120; font-weight: 700;
-      padding: 0.85rem 1.5rem; border-radius: 8px; border: none; cursor: pointer; font-size: 0.95rem;
+    /* About */
+    .about-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 1.75rem; align-items: start; }
+    @media (max-width: 760px) {
+      .about-grid { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 2rem; }
+      table { display: block; overflow-x: auto; }
     }
-    .btn-primary:hover { opacity: 0.92; }
-    .status-msg { font-size: 0.85rem; color: var(--green); margin-top: 0.6rem; min-height: 1.2rem; }
+    .cred-box { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; }
+    .cred-box h4 { margin: 0 0 0.8rem; font-size: 1rem; color: var(--accent); }
+    .cred-box ul { padding-left: 1.15rem; margin: 0; font-size: 0.88rem; color: #d1d5db; }
+    .cred-box li { margin-bottom: 0.6rem; }
 
-    footer { text-align: center; color: var(--muted); font-size: 0.78rem; margin-top: 2rem; border-top: 1px solid var(--border); padding-top: 1.5rem; }
+    footer { text-align: center; color: var(--muted); font-size: 0.78rem; padding: 2rem 1.25rem 3rem; border-top: 1px solid var(--border); max-width: 1080px; margin: 0 auto; }
   </style>
 </head>
 <body>
+
+  <!-- TOP NAV -->
+  <nav>
+    <div class="nav-inner">
+      <div class="brand">Lina Marie Rafstedt <span>| HR Ops &amp; AI Governance</span></div>
+      <div class="nav-links">
+        <a href="#why-it-matters">Why This Matters</a>
+        <a href="#services">What I Offer</a>
+        <a href="#sample-output">Sample Output</a>
+        <a href="#self-check">2-Min Self-Check</a>
+        <a href="#about">About</a>
+      </div>
+    </div>
+  </nav>
+
   <div class="container">
 
-    <!-- START: HERO -->
+    <!-- HERO -->
     <header class="hero">
-      <div class="trust-pill">100% Browser-Side &bull; Zero Data Sent or Stored &bull; No IT Access Required</div>
-      <h1>HR Operations &amp; AI Readiness Self-Check</h1>
-      <p>Before deploying AI tools into People Operations, see where manual handoffs are costing your team hours today—and which workflows are actually safe to automate.</p>
-      <div class="progress-bar">
-        <span class="progress-step"><strong>Step 1:</strong> Team Baseline</span>
-        <span class="progress-step"><strong>Step 2:</strong> Bottlenecks &amp; Risk</span>
-        <span class="progress-step"><strong>Step 3:</strong> AI Readiness Gate</span>
-        <span class="progress-step"><strong>Step 4:</strong> Your Custom Summary</span>
+      <div class="pill">Governance Is the Speed Layer &bull; Zero-IT Integration Required</div>
+      <h1>Stop Automating Broken HR Workflows. Build <span>Human-Gated AI</span> That Passes CFO &amp; Legal Review.</h1>
+      <p>Most companies buy AI tools first and discover too late that unwritten policies, messy ATS-to-HRIS handoffs, and statutory Form I-9 blind spots turn automation into a compliance liability. I fix the operational foundation first—reclaiming 25–40+ hours a month in 5 days without touching your live IT infrastructure.</p>
+      <div class="hero-actions">
+        <a href="#self-check" class="btn-primary">Calculate Your HR Ops Drag &amp; Risk</a>
+        <a href="#sample-output" class="btn-secondary">Inspect a Sample Executive Readout</a>
+      </div>
+
+      <div class="stat-strip">
+        <div class="stat-card">
+          <strong>$288 – $2,861</strong>
+          <span>Federal penalty per flawed Form I-9—with zero 10-day grace period for missing Section 2 fields under 2026 ICE rules.</span>
+        </div>
+        <div class="stat-card">
+          <strong>30+ Hrs / Mo</strong>
+          <span>Lost in a typical 250-person company to manual offer re-entry and repeat Slack/payroll Q&amp;A.</span>
+        </div>
+        <div class="stat-card">
+          <strong>5 Days / 0 IT</strong>
+          <span>From anonymized CSV exports to human-gated SOPs and a 0-FAIL security scorecard—no API integration required.</span>
+        </div>
       </div>
     </header>
 
-    <!-- STEP 1: BASELINE -->
-    <section class="step-card">
-      <div class="step-header">
-        <span class="step-num">1</span>
-        <h2>Your People Ops Baseline</h2>
+    <!-- WHY THIS MATTERS -->
+    <section id="why-it-matters">
+      <div class="sec-head">
+        <div class="sec-kicker">The Paradigm Shift</div>
+        <h2>Why Traditional HR AI Pilots Stall—And How to De-Risk Yours</h2>
+        <p>When leadership asks People Ops to "adopt AI," teams usually get trapped between doing nothing or buying black-box chatbots that Legal and Finance block.</p>
       </div>
-      <p class="step-desc">Set your current company size, monthly hiring velocity, and remote workforce mix.</p>
 
-      <div class="two-col">
-        <div>
-          <label for="headcount">Total Employees <span class="val-tag" id="hcVal">250</span></label>
-          <input type="range" id="headcount" min="25" max="1000" step="25" value="250" />
+      <div class="compare-grid">
+        <div class="compare-card bad">
+          <h3>&#10060; The "AI Wrapper First" Trap</h3>
+          <ul>
+            <li><strong>Automates ambiguity:</strong> Letting a bot answer policy questions or approve spot bonuses when thresholds only exist in Slack DMs.</li>
+            <li><strong>Exposes sensitive PII:</strong> Feeding raw employee exports with names, salaries, and SSNs into unvetted prompts.</li>
+            <li><strong>6-month IT bottlenecks:</strong> Waiting quarters for engineering to approve live HRIS and payroll API connections.</li>
+            <li><strong>Zero audit trail:</strong> No human sign-off gates when an auditor or Employment Counsel asks who approved an action.</li>
+          </ul>
         </div>
-        <div>
-          <label for="monthlyHires">Monthly New Hires <span class="val-tag" id="hiresVal">12 / mo</span></label>
-          <input type="range" id="monthlyHires" min="1" max="60" value="12" />
+
+        <div class="compare-card good">
+          <h3>&#9989; The Governance-First Architecture</h3>
+          <ul>
+            <li><strong>Policy &amp; bottlenecks first:</strong> Quantifies manual drag across 6 core HR pillars and isolates unwritten rules before building anything.</li>
+            <li><strong>Local PII scrubbing:</strong> Deterministic scripts strip names, emails, and quasi-identifiers before any analysis runs.</li>
+            <li><strong>Zero-IT Day 1 start:</strong> Works entirely from standard CSV exports and 45 minutes of stakeholder interviews.</li>
+            <li><strong>Human-in-the-loop by design:</strong> Separates safe Phase 1 quick wins (Green Tier) from high-risk actions (Red Tier) with explicit sign-off blocks.</li>
+          </ul>
         </div>
-        <div>
-          <label for="remotePct">Remote / Multi-State Hires <span class="val-tag" id="remoteVal">60%</span></label>
-          <input type="range" id="remotePct" min="0" max="100" step="5" value="60" />
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services">
+      <div class="sec-head">
+        <div class="sec-kicker">Advisory &amp; Implementation</div>
+        <h2>What I Deliver for Lean People Operations Teams</h2>
+        <p>Built for companies with 50–500 employees that need enterprise-grade operational rigor without enterprise overhead.</p>
+      </div>
+
+      <div class="cards-3">
+        <div class="offer-card featured">
+          <div>
+            <span class="tag">Flagship Entry Sprint</span>
+            <h3>5-Day Remote HR Workflow &amp; AI Readiness Diagnostic</h3>
+            <p>A fixed-scope operational audit across 6 universal HR pillars—giving your leadership team clarity on what to fix, what to automate, and what to block.</p>
+            <ul>
+              <li><strong>6-Pillar Bottleneck Ranking:</strong> Exact monthly hours and dollars recoverable across Onboarding, Support, Compliance, Comp, Offboarding &amp; Spend.</li>
+              <li><strong>20-Point AI Readiness Scorecard:</strong> Objective Green / Yellow / Red risk ratings for every proposed AI use case.</li>
+              <li><strong>Leadership Gap Matrix:</strong> Surfaces missing approval thresholds without guessing company rules.</li>
+              <li><strong>Human-Gated SOPs + 0-FAIL Security Audit:</strong> Ready for CFO and Counsel sign-off.</li>
+            </ul>
+          </div>
+          <div class="offer-meta">
+            <strong>Delivery:</strong> 5 business days &bull; <strong>IT Lift:</strong> Zero API access
+          </div>
         </div>
-        <div>
-          <label for="stackType">Primary HR / ATS Stack</label>
-          <select id="stackType">
-            <option value="Disconnected ATS + HRIS + Slack/Email">Disconnected ATS + HRIS + Slack/Email</option>
-            <option value="All-in-One HRIS (Rippling / Gusto / BambooHR)">All-in-One HRIS (Rippling / Gusto / BambooHR)</option>
-            <option value="Enterprise Suite (Workday / UKG / ADP)">Enterprise Suite (Workday / UKG / ADP)</option>
+
+        <div class="offer-card">
+          <div>
+            <span class="tag">Phase 1 Build</span>
+            <h3>Human-Gated HR Workflow Automation</h3>
+            <p>Targeted automation for Green-Tier workflows where structured inputs and written policies already exist.</p>
+            <ul>
+              <li><strong>Approved-Wording FAQ Responders:</strong> Answers recurring pay-stub, 401(k), and policy questions strictly from Payroll-signed markdown—never live pay records.</li>
+              <li><strong>ATS &rarr; HRIS Intake Drafters:</strong> Pre-populates onboarding and IT laptop packets for 1-click HR approval.</li>
+              <li><strong>Deterministic Compliance Trackers:</strong> Daily 3-business-day Form I-9 Section 2 deadline alerts and agency invoice checks.</li>
+            </ul>
+          </div>
+          <div class="offer-meta">
+            <strong>Outcome:</strong> Reclaim 15–35+ hrs/month with zero autonomous payouts
+          </div>
+        </div>
+
+        <div class="offer-card">
+          <div>
+            <span class="tag">Risk &amp; Controls</span>
+            <h3>AI Governance, SOPs &amp; Compliance Guardrails</h3>
+            <p>Establish the operational rules, privacy pipelines, and approval controls required to scale AI safely across HR.</p>
+            <ul>
+              <li><strong>Approval Threshold Matrices:</strong> Written rules for spot bonuses, off-cycle comp, and vendor spend.</li>
+              <li><strong>PII Sanitization &amp; Prompt Defenses:</strong> Offline CSV anonymizers and untrusted-input sandboxing.</li>
+              <li><strong>Audit-Ready SOP Libraries:</strong> Standardized procedures with mandatory VP, Finance, and Legal sign-off blocks.</li>
+            </ul>
+          </div>
+          <div class="offer-meta">
+            <strong>Outcome:</strong> Boardroom-ready governance that accelerates approval
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SAMPLE DELIVERABLE PREVIEW -->
+    <section id="sample-output">
+      <div class="sec-head">
+        <div class="sec-kicker">Tangible Deliverable</div>
+        <h2>What Leadership Sees on Day 5 (Sample Readout Excerpt)</h2>
+        <p>Every diagnostic concludes with a self-contained interactive HTML Executive Report. Here is how a typical 285-person company's AI requests are triaged:</p>
+      </div>
+
+      <div class="preview-shell">
+        <div class="preview-bar">
+          <span><strong>Sample Client:</strong> Solis BioTech (285 Employees &bull; Greenhouse / Rippling / Slack)</span>
+          <span><strong>Governance Gate:</strong> 13 PASS | 0 FAIL</span>
+        </div>
+        <div class="preview-body">
+          <table>
+            <thead>
+              <tr>
+                <th>Proposed HR Workflow</th>
+                <th>Readiness Score</th>
+                <th>Risk Tier</th>
+                <th>Measured Impact</th>
+                <th>Mandatory Human Guardrail</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Approved-Wording Payroll FAQ Bot</strong></td>
+                <td>17 / 20</td>
+                <td><span class="badge badge-green">Green Tier</span></td>
+                <td>Reclaims ~18.0 hrs/mo</td>
+                <td>Reads static Payroll-approved FAQ only; personal pay issues route to human ticket.</td>
+              </tr>
+              <tr>
+                <td><strong>ATS &rarr; HRIS Onboarding Packet Drafter</strong></td>
+                <td>16 / 20</td>
+                <td><span class="badge badge-green">Green Tier</span></td>
+                <td>Cuts 4.2-day lag to &lt;24 hrs</td>
+                <td>HR Coordinator clicks "Approve" before Rippling profile &amp; IT laptop ticket fire.</td>
+              </tr>
+              <tr>
+                <td><strong>Deterministic Form I-9 Deadline Tracker</strong></td>
+                <td>14 / 20</td>
+                <td><span class="badge badge-yellow">Yellow Tier</span></td>
+                <td>Mitigates $2k–$20k fine risk</td>
+                <td>Daily Day-2 escalation alert + backup verifier; Legal reviews prior late forms.</td>
+              </tr>
+              <tr>
+                <td><strong>Autonomous Spot-Bonus Slack Bot</strong></td>
+                <td>5 / 20</td>
+                <td><span class="badge badge-red">Red Tier (Blocked)</span></td>
+                <td>High audit &amp; budget risk</td>
+                <td>Blocked: No written dollar cap or Finance approval rule. Replaced with intake form.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE SELF-CHECK -->
+    <section id="self-check">
+      <div class="sec-head">
+        <div class="sec-kicker">2-Minute Self-Check</div>
+        <h2>See Your Own Numbers Before Booking a Call</h2>
+        <p>100% browser-side math—zero data is transmitted or stored. Move the sliders to generate your organization's snapshot.</p>
+      </div>
+
+      <div class="calc-wrap">
+        <!-- Step 1 -->
+        <div class="step-card">
+          <div class="step-header">
+            <span class="step-num">1</span>
+            <h3>Your People Ops Baseline</h3>
+          </div>
+          <div class="two-col">
+            <div>
+              <label for="headcount">Total Employees <span class="val-tag" id="hcVal">250</span></label>
+              <input type="range" id="headcount" min="25" max="1000" step="25" value="250" />
+            </div>
+            <div>
+              <label for="monthlyHires">Monthly New Hires <span class="val-tag" id="hiresVal">12 / mo</span></label>
+              <input type="range" id="monthlyHires" min="1" max="60" value="12" />
+            </div>
+            <div>
+              <label for="remotePct">Remote / Multi-State Hires <span class="val-tag" id="remoteVal">60%</span></label>
+              <input type="range" id="remotePct" min="0" max="100" step="5" value="60" />
+            </div>
+            <div>
+              <label for="stackType">Primary HR / ATS Stack</label>
+              <select id="stackType">
+                <option value="Disconnected ATS + HRIS + Slack/Email">Disconnected ATS + HRIS + Slack/Email</option>
+                <option value="All-in-One HRIS (Rippling / Gusto / BambooHR)">All-in-One HRIS (Rippling / Gusto / BambooHR)</option>
+                <option value="Enterprise Suite (Workday / UKG / ADP)">Enterprise Suite (Workday / UKG / ADP)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="step-card">
+          <div class="step-header">
+            <span class="step-num">2</span>
+            <h3>Manual Capacity &amp; Form I-9 Exposure</h3>
+          </div>
+          <div class="two-col">
+            <div>
+              <label for="handoffMins">Manual Entry per Hire (ATS &rarr; HRIS &rarr; IT) <span class="val-tag" id="minsVal">45 mins</span></label>
+              <input type="range" id="handoffMins" min="10" max="120" step="5" value="45" />
+            </div>
+            <div>
+              <label for="weeklyTickets">Weekly Repeat HR / Payroll Questions <span class="val-tag" id="ticketsVal">25 / wk</span></label>
+              <input type="range" id="weeklyTickets" min="0" max="150" step="5" value="25" />
+            </div>
+          </div>
+          <div style="margin-top: 1rem;">
+            <label for="i9Method">How do you track 3-business-day Form I-9 Section 2 deadlines?</label>
+            <select id="i9Method">
+              <option value="0.14">Spreadsheets / Calendar Reminders / Email (Manual Tracking)</option>
+              <option value="0.06">HRIS Checklist Without Automated Escalation</option>
+              <option value="0.01">Automated E-Verify Workflow + Daily Audit Alerts</option>
+            </select>
+          </div>
+          <div class="callout">
+            <div class="callout-title" id="primaryDrainLabel">Primary Bottleneck: Repetitive Support Queue</div>
+            <div class="callout-big" id="hoursLost">30.7 hrs / mo ($23,946 / yr)</div>
+            <div class="callout-sub" id="i9Exposure"></div>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="step-card">
+          <div class="step-header">
+            <span class="step-num">3</span>
+            <h3>Test an AI Workflow Against the 20-Point Governance Gate</h3>
+          </div>
+          <label for="preset">Select a Workflow to Evaluate</label>
+          <select id="preset" style="margin-bottom: 1rem;">
+            <option value="faq">Approved-Wording Payroll &amp; Benefits FAQ Responder</option>
+            <option value="onboard">ATS-to-HRIS Onboarding Checklist Drafter</option>
+            <option value="i9">Remote Form I-9 Deadline Alert Tracker</option>
+            <option value="bonus">Autonomous Slack Spot-Bonus Approval Bot</option>
+            <option value="custom">Custom Workflow (Use Sliders Below)</option>
           </select>
+          <div class="two-col">
+            <div>
+              <label>1. Data Readiness <span class="val-tag" id="dVal">4/5</span></label>
+              <input type="range" id="dataScore" min="1" max="5" value="4" />
+            </div>
+            <div>
+              <label>2. Policy Completeness <span class="val-tag" id="pVal">4/5</span></label>
+              <input type="range" id="policyScore" min="1" max="5" value="4" />
+            </div>
+            <div>
+              <label>3. Compliance Safety <span class="val-tag" id="cVal">5/5</span></label>
+              <input type="range" id="compScore" min="1" max="5" value="5" />
+            </div>
+            <div>
+              <label>4. Monthly Hours Saved <span class="val-tag" id="hVal">4/5</span></label>
+              <input type="range" id="hoursScore" min="1" max="5" value="4" />
+            </div>
+          </div>
+          <div class="callout">
+            <span class="badge badge-green" id="tierBadge">Green Tier — Ready for Phase 1</span>
+            <div class="callout-big" id="totalScore">17 / 20</div>
+            <div class="callout-sub" id="verdictText">Immediate Quick Win: High readiness and low compliance risk. Safe to deploy with standard audit logging.</div>
+          </div>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="step-card" style="border-color: var(--accent);">
+          <div class="step-header">
+            <span class="step-num">4</span>
+            <h3>Your Custom Diagnostic Snapshot</h3>
+          </div>
+          <div class="summary-grid">
+            <div class="metric-tile"><span>Recoverable Capacity</span><strong id="sumHours">30.7 hrs / mo</strong></div>
+            <div class="metric-tile"><span>Annual Capacity Value</span><strong id="sumDollars">$23,946 / yr</strong></div>
+            <div class="metric-tile"><span>Form I-9 Exposure</span><strong id="sumI9">$7,488 – $74,386</strong></div>
+            <div class="metric-tile"><span>Tested Workflow Gate</span><strong id="sumGate">17/20 Green</strong></div>
+          </div>
+          <div class="summary-box" id="narrativeSummary"></div>
+          <div class="btn-row">
+            <button class="btn-primary" onclick="openPreFilledEmail()">Request Full Sample Report (Email)</button>
+            <button class="btn-secondary" onclick="copyDiagnostic()">Copy Snapshot &amp; Email to Clipboard</button>
+          </div>
+          <div class="status-msg" id="copyStatus"></div>
         </div>
       </div>
     </section>
 
-    <!-- STEP 2: BOTTLENECKS & COMPLIANCE -->
-    <section class="step-card">
-      <div class="step-header">
-        <span class="step-num">2</span>
-        <h2>Where Manual Capacity &amp; Compliance Slip</h2>
+    <!-- ABOUT & CREDENTIALS -->
+    <section id="about">
+      <div class="sec-head">
+        <div class="sec-kicker">About</div>
+        <h2>Built by an Enterprise HR Operator—Not a Generic AI Agency</h2>
       </div>
-      <p class="step-desc">Estimate the manual effort spent re-keying new hire data, answering repeat employee questions, and tracking Form I-9 deadlines.</p>
-
-      <div class="two-col">
+      <div class="about-grid">
         <div>
-          <label for="handoffMins">Manual Entry per Hire (ATS &rarr; HRIS &rarr; IT) <span class="val-tag" id="minsVal">45 mins</span></label>
-          <input type="range" id="handoffMins" min="10" max="120" step="5" value="45" />
+          <p style="margin-top: 0;">I'm <strong>Lina Marie Rafstedt</strong>, a San Diego-based HR Operations &amp; AI Governance Consultant. Over more than a decade supporting enterprise People Operations, Managing Directors, vendor procurement, and statutory employment compliance workflows, I saw firsthand why technology fails when operational rules live in people's heads instead of auditable systems.</p>
+          <p>I built my diagnostic methodology to give lean HR teams the exact visibility, policy guardrails, and deterministic automation they need to reclaim hours immediately—while giving CFOs and Employment Counsel complete confidence in data privacy and human oversight.</p>
+          <p style="margin-bottom: 0;">
+            <a id="linkedinLink" href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer">Connect on LinkedIn &rarr;</a>
+          </p>
         </div>
-        <div>
-          <label for="weeklyTickets">Weekly Repeat HR / Payroll Questions <span class="val-tag" id="ticketsVal">25 / wk</span></label>
-          <input type="range" id="weeklyTickets" min="0" max="150" step="5" value="25" />
+        <div class="cred-box">
+          <h4>Credentials &amp; Domain Depth</h4>
+          <ul>
+            <li><strong>10+ Years Enterprise HR Operations:</strong> Supported 350+ employees &amp; executive leaders across Workday, Concur, Ariba, and onboarding workflows.</li>
+            <li><strong>Enterprise AI Governance:</strong> Shadowed AI Council use-case intake and governance scoring, embedding HR risk pillars into evaluation criteria.</li>
+            <li><strong>Harvard Business Impact Credential:</strong> Completed the <em>Lead in the Age of AI</em> curriculum.</li>
+            <li><strong>Employment Compliance Familiarity:</strong> Hands-on Form I-9 &amp; H-1B HR workflow experience; SHRM U.S. Employment Immigration Specialty domain knowledge.</li>
+          </ul>
         </div>
-      </div>
-
-      <div style="margin-top: 1rem;">
-        <label for="i9Method">How do you track 3-business-day Form I-9 Section 2 deadlines?</label>
-        <select id="i9Method">
-          <option value="0.14">Spreadsheets / Calendar Reminders / Email (Manual Tracking)</option>
-          <option value="0.06">HRIS Checklist Without Automated Escalation</option>
-          <option value="0.01">Automated E-Verify Workflow + Daily Audit Alerts</option>
-        </select>
-      </div>
-
-      <div class="callout">
-        <div class="callout-title">Estimated Operational Drag &amp; Statutory Exposure</div>
-        <div class="callout-big" id="hoursLost">30.7 hrs / mo ($23,946 / yr)</div>
-        <div class="callout-sub" id="i9Exposure"></div>
       </div>
     </section>
-
-    <!-- STEP 3: AI READINESS SCORECARD -->
-    <section class="step-card">
-      <div class="step-header">
-        <span class="step-num">3</span>
-        <h2>Test an AI Workflow Against the 20-Point Governance Gate</h2>
-      </div>
-      <p class="step-desc">Choose a common HR automation idea or adjust the four readiness criteria to see whether it is safe for Phase 1 or blocked by policy/compliance risk.</p>
-
-      <label for="preset">Select a Workflow to Evaluate</label>
-      <select id="preset" style="margin-bottom: 1rem;">
-        <option value="faq">Approved-Wording Payroll &amp; Benefits FAQ Responder</option>
-        <option value="onboard">ATS-to-HRIS Onboarding Checklist Drafter</option>
-        <option value="i9">Remote Form I-9 Deadline Alert Tracker</option>
-        <option value="bonus">Autonomous Slack Spot-Bonus Approval Bot</option>
-        <option value="custom">Custom Workflow (Use Sliders Below)</option>
-      </select>
-
-      <div class="two-col">
-        <div>
-          <label>1. Data Readiness (Clean CSV/system exports?) <span class="val-tag" id="dVal">4/5</span></label>
-          <input type="range" id="dataScore" min="1" max="5" value="4" />
-        </div>
-        <div>
-          <label>2. Policy Completeness (Written rules &amp; caps?) <span class="val-tag" id="pVal">4/5</span></label>
-          <input type="range" id="policyScore" min="1" max="5" value="4" />
-        </div>
-        <div>
-          <label>3. Compliance Safety (5 = Low legal/payout risk) <span class="val-tag" id="cVal">5/5</span></label>
-          <input type="range" id="compScore" min="1" max="5" value="5" />
-        </div>
-        <div>
-          <label>4. Monthly Manual Hours Saved <span class="val-tag" id="hVal">4/5</span></label>
-          <input type="range" id="hoursScore" min="1" max="5" value="4" />
-        </div>
-      </div>
-
-      <div class="callout">
-        <span class="badge badge-green" id="tierBadge">Green Tier — Ready for Phase 1</span>
-        <div class="callout-big" id="totalScore">17 / 20</div>
-        <div class="callout-sub" id="verdictText">Immediate Quick Win: High readiness and low compliance risk. Safe to deploy with standard audit logging.</div>
-      </div>
-    </section>
-
-    <!-- STEP 4: UNIFIED END-TO-END SUMMARY & NEXT STEP -->
-    <section class="step-card" style="border-color: var(--accent);">
-      <div class="step-header">
-        <span class="step-num">4</span>
-        <h2>Your Diagnostic Snapshot &amp; How the 5-Day Remote Audit Works</h2>
-      </div>
-      <p class="step-desc">Here is your combined readout based on the inputs above. You can copy this summary in one click to request a sample Executive Report.</p>
-
-      <div class="summary-grid">
-        <div class="metric-tile">
-          <span>Recoverable Capacity</span>
-          <strong id="sumHours">30.7 hrs / mo</strong>
-        </div>
-        <div class="metric-tile">
-          <span>Annual Capacity Value</span>
-          <strong id="sumDollars">$23,946 / yr</strong>
-        </div>
-        <div class="metric-tile">
-          <span>Form I-9 Exposure</span>
-          <strong id="sumI9">$7,488 – $74,386</strong>
-        </div>
-        <div class="metric-tile">
-          <span>Tested Workflow Gate</span>
-          <strong id="sumGate">17/20 (Green)</strong>
-        </div>
-      </div>
-
-      <div class="summary-box" id="narrativeSummary"></div>
-
-      <div class="roadmap">
-        <div class="road-item">
-          <strong>Day 1: Zero-IT Intake</strong>
-          Upload anonymized CSV exports + 45-min virtual workflow interviews.
-        </div>
-        <div class="road-item">
-          <strong>Days 2–3: Bottleneck &amp; Gap Map</strong>
-          Quantify handoff lags, I-9 deadlines, and Top 12 leadership policy gaps.
-        </div>
-        <div class="road-item">
-          <strong>Day 4: Human-Gated SOPs</strong>
-          Draft staged SOPs with mandatory approval tables + 0-FAIL security check.
-        </div>
-        <div class="road-item">
-          <strong>Day 5: Executive Readout</strong>
-          Live Zoom walkthrough of your interactive HTML Executive Report.
-        </div>
-      </div>
-
-      <button class="btn-primary" onclick="copyDiagnostic()">Copy My Diagnostic Summary &amp; Email Address</button>
-      <div class="status-msg" id="copyStatus"></div>
-    </section>
-
-    <footer>
-      <strong>Operational Readiness &amp; Privacy Notice:</strong> All calculations run 100% locally in your browser—no data is transmitted or stored. This self-check provides administrative workflow estimates only and does not constitute legal, tax, or regulatory counsel.
-    </footer>
 
   </div>
 
+  <footer>
+    <strong>Operational Readiness &amp; Privacy Notice:</strong> All calculator math runs 100% locally in your browser—no data is transmitted or stored. This site provides administrative workflow and operational readiness information only and does not constitute legal, tax, or regulatory counsel.
+  </footer>
+
   <script>
+    // REPLACE THESE TWO PLACEHOLDERS WITH YOUR REAL CONTACT INFO
+    const CONTACT_EMAIL = 'YOUR_EMAIL@yourdomain.com';
+    const LINKEDIN_URL = 'https://www.linkedin.com/in/YOUR_LINKEDIN_URL';
+
+    document.getElementById('linkedinLink').href = LINKEDIN_URL;
+
     const els = {
       hc: document.getElementById('headcount'),
       hires: document.getElementById('monthlyHires'),
@@ -295,7 +565,7 @@
     };
 
     const presets = {
-      faq: { name: 'Approved-Wording Payroll FAQ Responder', vals: [4, 4, 5, 4] },
+      faq: { name: 'Approved-Wording Payroll & Benefits FAQ Responder', vals: [4, 4, 5, 4] },
       onboard: { name: 'ATS-to-HRIS Onboarding Checklist Drafter', vals: [4, 4, 4, 4] },
       i9: { name: 'Remote Form I-9 Deadline Alert Tracker', vals: [3, 4, 3, 4] },
       bonus: { name: 'Autonomous Slack Spot-Bonus Approval Bot', vals: [1, 1, 1, 2] },
@@ -329,6 +599,10 @@
       const totalHrs = onboardHrs + ticketHrs;
       const annualDollars = Math.round(totalHrs * 12 * 65);
 
+      const primaryDrain = ticketHrs >= onboardHrs
+        ? `Primary Bottleneck: Repetitive Support Queue (${ticketHrs.toFixed(1)} hrs/mo)`
+        : `Primary Bottleneck: Manual Offer-to-HRIS Handoffs (${onboardHrs.toFixed(1)} hrs/mo)`;
+      document.getElementById('primaryDrainLabel').textContent = primaryDrain;
       document.getElementById('hoursLost').textContent = `${totalHrs.toFixed(1)} hrs / mo ($${annualDollars.toLocaleString()} / yr)`;
 
       const annualHires = hires * 12;
@@ -381,14 +655,22 @@
         `<strong>Readout Summary:</strong> For a <strong>${hc}-person</strong> organization hiring ~<strong>${hires}/month</strong> (${remotePct}% remote) on <em>${els.stack.value}</em>, manual onboarding handoffs and repeat support questions consume roughly <strong>${totalHrs.toFixed(1)} hours/month</strong> (~$${annualDollars.toLocaleString()}/yr), alongside <strong>${fineRangeStr}</strong> in estimated annual Form I-9 exposure. Your tested workflow (<em>${wfName}</em>) scored <strong>${total}/20 — ${tierShort}</strong>.`;
     }
 
-    function copyDiagnostic() {
-      const email = 'lina.rafstedt@gmail.com';
+    function buildPayload() {
       const summaryText = document.getElementById('narrativeSummary').innerText;
-      const clipboardPayload = `To: ${email}\nSubject: Sample 5-Day HR Workflow & AI Readiness Report Request\n\nHi Lina,\n\nI just ran the HR Ops Self-Check:\n${summaryText}\n\nI'd love to see a sample Executive Report from your 5-Day Remote Diagnostic.`;
+      return `Hi Lina,\n\nI just ran the HR Ops Self-Check on your site:\n${summaryText}\n\nI'd love to review a full sample Executive Report from your 5-Day Remote Diagnostic.`;
+    }
 
-      navigator.clipboard.writeText(clipboardPayload).then(() => {
+    function openPreFilledEmail() {
+      const subject = encodeURIComponent('Sample 5-Day HR Workflow & AI Readiness Report Request');
+      const body = encodeURIComponent(buildPayload());
+      window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+    }
+
+    function copyDiagnostic() {
+      const fullCopy = `To: ${CONTACT_EMAIL}\nSubject: Sample 5-Day HR Workflow & AI Readiness Report Request\n\n${buildPayload()}`;
+      navigator.clipboard.writeText(fullCopy).then(() => {
         document.getElementById('copyStatus').textContent =
-          `Copied your custom readout + ${email} to clipboard! Paste into any email client to request your sample report.`;
+          `Copied your custom readout + ${CONTACT_EMAIL} to clipboard! Paste into any email client to request your sample report.`;
       });
     }
 
